@@ -48,7 +48,13 @@ export default class Feedback extends React.Component {
     super(props);
     this.state = preset(props.start || 'inbox');
   }
+  componentDidMount() { this.measureHead(); }
+  componentDidUpdate() { this.measureHead(); }
   componentWillUnmount() { clearTimeout(this._flT); }
+  measureHead() {
+    const h = this._hd ? this._hd.offsetHeight : 0;
+    if (h !== this.state.hdH) this.setState({ hdH: h });
+  }
   render() {
     const S = this.state; const set = (p) => this.setState(p);
     const items = S.items;
@@ -87,7 +93,8 @@ export default class Feedback extends React.Component {
         togglePin: () => set({ items: upd([x.id], (y) => ({ ...y, pin: !y.pin })), toast: x.pin ? 'Unpinned. It’s back in ' + x.mo + '.' : 'Pinned.' }),
         open: () => set({ sel: x.id, dTopic: false, reply: '', items: upd([x.id], (y) => ({ ...y, st: y.st === 'unread' ? 'viewed' : y.st })) }) };
     };
-    const headBase = 'position: sticky; top: 38px; z-index: 2; display: flex; align-items: center; gap: 12px; border-top: 2px solid #A1A1AA; border-bottom: 1px solid #A1A1AA; margin-bottom: -1px; padding: 5px 16px; background: #E4E4E7; ';
+    const hdH = Math.max(0, (S.hdH || 0) - 24);
+    const headBase = 'position: sticky; top: ' + (hdH + 38) + 'px; z-index: 2; display: flex; align-items: center; gap: 12px; border-top: 2px solid #A1A1AA; border-bottom: 1px solid #A1A1AA; margin-bottom: -1px; padding: 5px 16px; background: #E4E4E7; ';
     const boxSt = (on, part) => 'width: 22px; height: 22px; flex: none; border-radius: 6px; border: 2px solid ' + (on || part ? '#18181B' : '#A1A1AA') + '; background: ' + (on ? '#18181B' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#18181B') + '; font-size: 13px; font-weight: 700; line-height: 1; padding: 0; cursor: pointer';
     const allFor = (ids, label) => { const allOn = ids.length > 0 && ids.every((k) => S.chk.includes(k)); const some = !allOn && ids.some((k) => S.chk.includes(k)); return { cbCls: 'cb' + (S.chk.length ? ' on' : ''), allChecked: allOn ? 'true' : some ? 'mixed' : 'false', allTick: allOn ? '✓' : some ? '–' : '', allBox: boxSt(allOn, some), allAria: 'Select all in ' + label, selectAll: () => set({ chk: allOn ? S.chk.filter((k) => !ids.includes(k)) : [...new Set([...S.chk, ...ids])], topicMenu: false }) }; };
     const chev = (open) => 'display: inline-block; width: 14px; font-size: 18px; line-height: 1; transform: rotate(' + (open ? 90 : 0) + 'deg)';
@@ -213,6 +220,7 @@ export default class Feedback extends React.Component {
           {/* ================= INBOX ================= */}
           {isInbox && (
             <>
+              <div ref={(el) => { this._hd = el; }} style={css('position: sticky; top: -24px; z-index: 6; flex: none; display: flex; flex-direction: column; gap: 16px; margin: -24px -28px 0; padding: 24px 28px 0; background: #F4F4F5')}>
               {isTopic && (
                 <>
                   <button type="button" onClick={() => set({ view: 'topics', curTopic: null, sel: null, chk: [] })} style={css('align-self: flex-start; border: 0; background: transparent; padding: 4px 0; font-size: 15px; font-weight: 600; cursor: pointer')}>← Topics</button>
@@ -257,6 +265,7 @@ export default class Feedback extends React.Component {
                   </div>
                 </div>
               </div>
+              </div>
 
               {nSel > 0 && (
                 <div style={css('position: relative; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; border-radius: 16px; background: #18181B; color: #FFFFFF')}>
@@ -278,9 +287,9 @@ export default class Feedback extends React.Component {
                 </div>
               )}
 
-              <div style={css('position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column')}>
-                <section aria-label="Feedback list" tabIndex={0} style={css('flex: 1 1 auto; min-height: 0; background: #FFFFFF; border: 2px solid #D4D4D8; border-radius: 20px; overflow-x: hidden; overflow-y: auto')}>
-                  <div role="row" style={css('position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 16px 0 94px; background: #FAFAFA; border-bottom: 1px solid #D4D4D8; font-size: 13px; color: #3F3F46; box-sizing: border-box')}>
+              <div style={css('position: relative; flex: none; display: flex; flex-direction: column')}>
+                <section aria-label="Feedback list" style={css('flex: none; background: #FFFFFF; border: 2px solid #D4D4D8; border-radius: 20px')}>
+                  <div role="row" style={css('position: sticky; top: ' + hdH + 'px; z-index: 3; border-radius: 18px 18px 0 0; display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 16px 0 94px; background: #FAFAFA; border-bottom: 1px solid #D4D4D8; font-size: 13px; color: #3F3F46; box-sizing: border-box')}>
                     <span role="columnheader" style={css('flex: 1; min-width: 0; border-right: 1px solid #E4E4E7')}>Feedback</span>
                     {notTopicPage && <span role="columnheader" style={css('width: 180px; flex: none; padding-left: 0; border-right: 1px solid #E4E4E7')}>Topic</span>}
                     <span aria-hidden="true" style={css('width: 36px; flex: none')}></span>
@@ -314,7 +323,7 @@ export default class Feedback extends React.Component {
 
                 {/* ================= DRAWER ================= */}
                 {hasDrawer && (
-                  <aside key={x.id} className="dr" aria-label="Feedback item" style={css('position: absolute; top: 2px; right: 2px; bottom: 2px; width: 420px; z-index: 20; background: #FFFFFF; border-left: 2px solid #D4D4D8; border-radius: 0 18px 18px 0; box-shadow: -12px 0 28px rgba(0,0,0,.08); padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: auto')}>
+                  <aside key={x.id} className="dr" aria-label="Feedback item" style={css('position: fixed; top: 16px; right: 16px; bottom: 16px; width: 420px; z-index: 20; background: #FFFFFF; border: 2px solid #D4D4D8; border-radius: 18px; box-shadow: -12px 0 28px rgba(0,0,0,.08); padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; overflow: auto')}>
                     <div style={css('display: flex; justify-content: space-between; align-items: center; gap: 8px')}>
                       <span style={css('font-size: 13px; font-weight: 600; color: #52525B')}>{d.kicker}</span>
                       <span style={css('display: flex; gap: 6px')}>
