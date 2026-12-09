@@ -1,9 +1,12 @@
 import React from 'react';
+import { svgTone } from './theme.js';
 
 // Stroke icon on a 24×24 grid, as used throughout the prototypes.
 export default function Ico({ d, size = 20, sw = 1.8, stroke = 'currentColor', fill = 'none', style, children }) {
+  const tone = svgTone(stroke);
+  const st = tone ? { ...style, stroke: tone } : style;
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={stroke} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>
+    <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={tone ? 'currentColor' : stroke} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={st}>
       {children || <path d={d}></path>}
     </svg>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
 import { css } from '../lib/css.js';
 import Ico, { NavToggleIcon } from '../lib/Ico.jsx';
+import { Logo, NavIcon } from '../lib/brand.jsx';
 import HRSurveys from './Surveys.jsx';
 
 // IT2-HR-Feedback: HR side menu, Feedback inbox, Topics, and the shell for Surveys / Reports and Trends.
@@ -61,17 +62,17 @@ export default class Feedback extends React.Component {
     const upd = (ids, fn) => items.map((x) => ids.includes(x.id) ? fn(x) : x);
     const unreadN = items.filter((x) => x.st === 'unread').length;
     const wide = !S.navCol;
-    const navBtn = (on) => 'position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 ' + (wide ? '12px' : '0') + '; justify-content: ' + (wide ? 'flex-start' : 'center') + '; border: 0; border-radius: 12px; font-size: 15px; cursor: pointer; color: #18181B; font-weight: ' + (on ? '700; background: #E4E4E7' : '600; background: transparent');
+    const navBtn = (on) => 'position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 ' + (wide ? '12px' : '0') + '; justify-content: ' + (wide ? 'flex-start' : 'center') + '; border: 0; border-radius: 999px; font-size: 15px; cursor: pointer; color: #18181B; font-weight: ' + (on ? '700; background: var(--highlight-soft); box-shadow: 0 3px 0 var(--accent-butter)' : '600; background: transparent');
     const inTopics = S.view === 'topics' || S.view === 'topic';
     const proto = !!this.props.proto;
     const rseg = (on) => 'min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 11px; cursor: pointer; ' + (on ? 'background: #1F5FAE; color: #FFFFFF; border: 1px solid #1F5FAE; font-weight: 700' : 'background: #FFFFFF; color: #1F5FAE; border: 1px solid #A9C5EC; font-weight: 500');
     const roleOpts = [['admin', 'HR Admin'], ['head', 'HR']].map((o) => { const on = (S.role || 'admin') === o[0]; return { label: o[1], pressed: on ? 'true' : 'false', style: rseg(on), pick: () => set(o[0] === 'head' && S.view === 'reports' ? { role: 'head', view: 'inbox', sel: null } : { role: o[0] }) }; });
     const nav = [
-      { label: 'Feedback', icon: NAVI.inbox, on: S.view === 'inbox', badge: unreadN, go: () => set({ view: 'inbox', sel: null, cardMenu: null }) },
-      { label: 'Topics', icon: NAVI.topics, on: inTopics, badge: 0, go: () => set({ view: 'topics', sel: null, chk: [], topicMenu: false }) },
+      { label: 'Feedback', icon: NAVI.inbox, nav: 'feedback', on: S.view === 'inbox', badge: unreadN, go: () => set({ view: 'inbox', sel: null, cardMenu: null }) },
+      { label: 'Topics', icon: NAVI.topics, nav: 'topics', on: inTopics, badge: 0, go: () => set({ view: 'topics', sel: null, chk: [], topicMenu: false }) },
       { label: 'Action items', icon: 'M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 19h8', on: false, badge: 0, go: () => {}, href: 'IT2-HR-Actions.dc.html', hide: proto },
-      { label: 'Surveys', icon: NAVI.clip, on: S.view === 'surveys', badge: 0, go: () => set({ view: 'surveys', sel: null, chk: [], cardMenu: null, topicMenu: false, svKey: (S.svKey || 0) + 1 }) },
-      { label: 'Reports and Trends', icon: NAVI.chart, hide: S.role === 'head', on: S.view === 'reports', badge: 0, go: () => set({ view: 'reports', sel: null, chk: [], cardMenu: null, topicMenu: false, svKey: (S.svKey || 0) + 1 }) }
+      { label: 'Surveys', icon: NAVI.clip, nav: 'surveys', on: S.view === 'surveys', badge: 0, go: () => set({ view: 'surveys', sel: null, chk: [], cardMenu: null, topicMenu: false, svKey: (S.svKey || 0) + 1 }) },
+      { label: 'Reports and Trends', icon: NAVI.chart, nav: 'reports', hide: S.role === 'head', on: S.view === 'reports', badge: 0, go: () => set({ view: 'reports', sel: null, chk: [], cardMenu: null, topicMenu: false, svKey: (S.svKey || 0) + 1 }) }
     ].filter((n) => !n.hide).map((n) => ({ ...n, href: n.href || '#', isLink: !!n.href, current: n.on ? 'page' : 'false', style: navBtn(n.on) + '; box-sizing: border-box', wideBadge: wide && n.badge > 0, dotBadge: !wide && n.badge > 0 }));
 
     // ---------- inbox ----------
@@ -187,7 +188,7 @@ export default class Feedback extends React.Component {
     const navToggleLabel = wide ? 'Collapse menu' : 'Expand menu';
     const navStyle = 'flex: 0 0 ' + (wide ? '240px' : '68px') + '; width: ' + (wide ? '240px' : '68px') + '; box-sizing: border-box; height: 100%; background: #FFFFFF; border-right: 1.5px solid #D4D4D8; padding: 20px 10px; display: flex; flex-direction: column; gap: 4px; transition: flex-basis .2s, width .2s';
     const navHeadStyle = 'display: flex; align-items: center; justify-content: ' + (wide ? 'space-between' : 'center') + '; gap: 6px; padding: 2px 0 10px';
-    const outStyle = 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 ' + (wide ? '12px' : '0') + '; justify-content: ' + (wide ? 'flex-start' : 'center') + '; border: 0; border-radius: 12px; background: transparent; font-size: 15px; font-weight: 600; color: #3F3F46; cursor: pointer';
+    const outStyle = 'display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 ' + (wide ? '12px' : '0') + '; justify-content: ' + (wide ? 'flex-start' : 'center') + '; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: #3F3F46; cursor: pointer';
     const iconBtn = 'width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; border: 0; background: #FFFFFF; padding: 0; cursor: pointer; color: #18181B';
     const fselBtn = 'display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 150px; height: 36px; padding: 0 12px 0 14px; border-radius: 10px; border: 1px solid #D4D4D8; background: #FFFFFF; font-size: 14px; font-weight: 500; color: #18181B; cursor: pointer';
     const menuBox = 'position: absolute; right: 0; top: calc(100% + 6px); z-index: 12; background: #FFFFFF; border: 2px solid #18181B; border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; ';
@@ -195,7 +196,7 @@ export default class Feedback extends React.Component {
     const badgeDot = 'position: absolute; top: 4px; right: 6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #18181B; color: #FFFFFF; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #FFFFFF';
     const navInner = (n) => (
       <>
-        <Ico d={n.icon} style={{ flex: 'none' }} />
+        {n.nav ? <NavIcon name={n.nav} /> : <Ico d={n.icon} style={{ flex: 'none' }} />}
         {wide && <span style={css('flex: 1 1 auto; min-width: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis')}>{n.label}</span>}
         {n.wideBadge && <span style={css(badgeWide)}>{n.badge}</span>}
         {n.dotBadge && <span aria-hidden="true" style={css(badgeDot)}>{n.badge}</span>}
@@ -207,13 +208,13 @@ export default class Feedback extends React.Component {
 
         <nav aria-label="HR navigation" style={css(navStyle)}>
           <div style={css(navHeadStyle)}>
-            {wide && <span style={css('font-weight: 700; font-size: 18px; padding-left: 8px; white-space: nowrap')}>Crew Voice</span>}
+            {wide && <span style={css('padding-left: 8px')}><Logo height={26} /></span>}
             <button type="button" onClick={() => set({ navCol: !S.navCol })} aria-label={navToggleLabel} title={navToggleLabel} aria-expanded={wide ? 'true' : 'false'} style={css('width: 36px; height: 36px; flex: none; border-radius: 10px; border: 1.5px solid #D4D4D8; background: #FFFFFF; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #18181B; padding: 0')}><NavToggleIcon /></button>
           </div>
           {nav.map((n) => n.isLink
             ? <a key={n.label} href={n.href} title={n.label} aria-label={n.label} style={css(n.style + '; text-decoration: none')}>{navInner(n)}</a>
             : <button key={n.label} type="button" onClick={n.go} title={n.label} aria-label={n.label} aria-current={n.current} style={css(n.style)}>{navInner(n)}</button>)}
-          <div style={css('margin-top: auto; border-top: 1px solid #E4E4E7; padding-top: 8px')}><button type="button" title="Sign out" aria-label="Sign out" style={css(outStyle)}><Ico d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" style={{ flex: 'none' }} />{wide && <span style={css('white-space: nowrap')}>Sign out</span>}</button></div>
+          <div style={css('margin-top: auto; border-top: 1px solid #E4E4E7; padding-top: 8px')}><button type="button" title="Sign out" aria-label="Sign out" style={css(outStyle)}><NavIcon name="signout" />{wide && <span style={css('white-space: nowrap')}>Sign out</span>}</button></div>
         </nav>
 
         <main style={css(mainStyle)}>
@@ -300,7 +301,7 @@ export default class Feedback extends React.Component {
                         <button type="button" className={bk.cbCls} role="checkbox" aria-checked={bk.allChecked} aria-label={bk.allAria} title="Select all" onClick={bk.selectAll} style={css(bk.allBox)}>{bk.allTick}</button>
                         <button type="button" onClick={bk.toggle} aria-expanded={bk.exp} style={css('flex: 1; display: flex; align-items: center; gap: 10px; border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; color: #18181B; font: inherit')}>
                           <span aria-hidden="true" style={css(bk.chevStyle)}>›</span>
-                          {bk.isPin && <svg width="16" height="16" viewBox="0 0 24 24" fill="#18181B" stroke="#18181B" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d={PIN}></path></svg>}
+                          {bk.isPin && <svg width="16" height="16" viewBox="0 0 24 24" style={{ fill: "var(--primary)", stroke: "var(--primary-edge)" }} strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d={PIN}></path></svg>}
                           <strong style={css('font-size: 14px; font-weight: 800')}>{bk.title}</strong><span style={css('font-size: 12px; color: #3F3F46')}>{bk.meta}</span>
                         </button>
                         {bk.hasPager && <span style={css('display: flex; align-items: center; gap: 6px; flex: none')}><span style={css('font-size: 12px; color: #3F3F46')}>{bk.pagerLabel}</span><button type="button" onClick={bk.prev} aria-label="Previous pinned" aria-disabled={bk.prevOff} style={css(bk.prevSt)}>‹</button><button type="button" onClick={bk.next} aria-label="Next pinned" aria-disabled={bk.nextOff} style={css(bk.nextSt)}>›</button></span>}

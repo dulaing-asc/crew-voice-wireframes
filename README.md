@@ -1,8 +1,8 @@
 # Crew Voice · Iteration 2 wireframes
 
-Clickable wireframes for Crew Voice, iteration 2, built with React and Vite. The app holds two prototypes, the **Employee** view and the **HR** view. Switch between them with the **H** / **E** toggle in the top-right corner. The toggle hides while an employee is answering a survey.
+Clickable hi-fi prototype of Crew Voice, iteration 2, built with React and Vite and themed with the Crew Voice design system. The app holds two prototypes, the **Employee** view and the **HR** view. Switch between them with the **H** / **E** toggle in the top-right corner. The sun / moon button next to it switches dark mode. Both hide while an employee is answering a survey.
 
-The screens are ported from the Claude Design canvas prototypes ("Crew Voice Iteration 2 - Employee prototype" and "Crew Voice Iteration 2 - HR prototype"). They keep the original layout, copy, flows, design notes and prototype state bars. Everything runs in the browser with mock data and no backend. State resets on reload.
+The screens are ported from the Claude Design canvas prototypes ("Crew Voice Iteration 2 - Employee prototype" and "Crew Voice Iteration 2 - HR prototype"). They keep the original layout, copy, flows, design notes and prototype state bars, and use the design system's colours, type, pill buttons, mascot, illustrations and navigation icons. Everything runs in the browser with mock data and no backend. State resets on reload.
 
 ## Getting started
 
@@ -39,6 +39,22 @@ Then open the URL Vite prints (usually http://localhost:5173).
 
 The dashed "Prototype state" bars and the blue notes belong to the wireframes. They switch demo states and explain design decisions. They are not part of the product UI.
 
+## Design system
+
+The Crew Voice design system is copied as is into `src/design-system/`. It holds the tokens (`tokens.css`, `tokens.json`), the component stylesheet (`components/bundle.css`), the assets (logo, Tilde mascot, illustrations, navigation and interface icons, status markers) and its docs (`README.md`, `api/`, `components/*/README.md`).
+
+How it is applied:
+
+- `src/main.jsx` loads `tokens.css` and `components/bundle.css`. `index.html` loads Bricolage Grotesque for the UI and Shantell Sans for the mascot's voice.
+- `src/lib/theme.js` runs inside `css()` and maps the wireframe greys to semantic tokens (`--bg`, `--surface`, `--text`, `--border` and so on). It also restyles a few patterns:
+  - dark pill buttons become primary tangerine pills with a pressable edge
+  - outlined pills become quiet buttons and chips
+  - progress fills become lagoon
+  - menus become raised surfaces with a shadow
+- `src/lib/brand.jsx` wraps the logo, navigation icons, Tilde poses and spot illustrations. Tilde closes her eyes while someone types in Share feedback.
+- The blue notes and prototype state bars keep their wireframe blue, so they stay visibly separate from the product UI.
+- **Dark mode:** the sun / moon button next to the H / E toggle switches it. It sets `data-theme` on `<html>`, and `tokens.css` swaps the semantic tokens under `[data-theme="dark"]`. The first visit follows the system setting, and the choice is remembered in the browser. The logo switches to its on-ink version.
+
 ## Project structure
 
 ```
@@ -50,6 +66,9 @@ src/
     css.js             Turns the prototypes' inline CSS strings into React style objects
     Ico.jsx            Shared stroke icons
     roleToggle.js      Context that lets a screen hide the H / E toggle
+    theme.js           Maps wireframe colours to design system tokens
+    brand.jsx          Logo, navigation icons, mascot and illustrations
+  design-system/       Crew Voice design system (tokens, components, assets, docs)
   employee/
     EmployeeApp.jsx    Employee shell: side menu and routing between screens
     Home.jsx

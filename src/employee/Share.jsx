@@ -1,6 +1,7 @@
 import React from 'react';
 import { css, sx } from '../lib/css.js';
 import Ico from '../lib/Ico.jsx';
+import { Mascot } from '../lib/brand.jsx';
 
 // IT2-E-Share: Share feedback.
 const T = {
@@ -23,7 +24,7 @@ export default class Share extends React.Component {
     const tyStyle = (on) => 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 104px; padding: 14px 10px; border-radius: 16px; cursor: pointer; color: #18181B; font-size: 15px; box-sizing: border-box; ' + (on ? 'border: 2px solid #18181B; background: #F4F4F5; font-weight: 700' : 'border: 2px solid #D4D4D8; background: #FFFFFF; font-weight: 500');
     const types = Object.keys(T).map((k) => { const on = s.ty === k; return { k, label: T[k].label, icon: T[k].icon, checked: on ? 'true' : 'false', style: tyStyle(on), pick: () => this.setState({ ty: k, err: false }) }; });
     const gOpts = [['bubble', 'Speech bubble'], ['card', 'Card']].map((o) => { const on = s.G === o[0]; return { label: o[1], pressed: on ? 'true' : 'false', style: 'min-height: 30px; padding: 0 10px; border-radius: 8px; font-size: 12px; cursor: pointer; ' + (on ? 'border: 0; background: #18181B; color: #FFFFFF; font-weight: 700' : 'border: 1.5px solid #D4D4D8; background: #FFFFFF; color: #18181B; font-weight: 500'), pick: () => this.setState({ G: o[0] }) }; });
-    const mascot = s.typing ? 'Mascot, eyes closed' : 'Mascot will be here';
+    const pose = s.typing ? 'eyesClosed' : 'hello';
     const taStyle = 'font-size: 16px; line-height: 1.5; min-height: 180px; padding: 16px 18px; border-radius: 16px; resize: vertical; box-sizing: border-box; background: #FFFFFF; color: #18181B; border: ' + (s.err ? '2px solid #18181B' : '1.5px solid #A1A1AA');
     const send = () => { if (!(this.state.msg || '').trim()) { this.setState({ err: true }); return; } this.setState({ sent: true, err: false }); if (typeof this.props.onSent === 'function') this.props.onSent({ t: this.state.ty, msg: this.state.msg.trim() }); };
     const goVoice = (e) => { if (!hasGo) return; if (e && e.preventDefault) e.preventDefault(); this.props.onGo('voice'); };
@@ -61,14 +62,14 @@ export default class Share extends React.Component {
                 </div>
                 {s.G === 'bubble' && (
                   <aside aria-label="What happens next" style={css('display: flex; flex-direction: column; align-items: flex-start; gap: 0')}>
-                    <p style={css('position: relative; margin: 0 0 14px; padding: 14px 16px; border-radius: 20px; background: #FFFFFF; border: 1.5px solid #D4D4D8; font-size: 15px; line-height: 1.5; color: #18181B; box-sizing: border-box; width: 100%')}>{t.guide}<span aria-hidden="true" style={css('position: absolute; left: 64px; bottom: -9px; width: 16px; height: 16px; background: #FFFFFF; border-right: 1.5px solid #D4D4D8; border-bottom: 1.5px solid #D4D4D8; transform: rotate(45deg); box-sizing: border-box')}></span></p>
-                    <div aria-hidden="true" style={css('width: 150px; height: 170px; flex: none; margin-left: 8px; border-radius: 75px 75px 24px 24px; border: 2px dashed #A1A1AA; background: #E4E4E7; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 600; color: #52525B; line-height: 1.3; padding: 10px; box-sizing: border-box')}>{mascot}</div>
+                    <p style={css('position: relative; margin: 0 0 14px; padding: 14px 18px 16px; border-radius: 22px 22px 22px 6px; background: var(--bubble-bg); color: var(--bubble-text); box-shadow: var(--shadow-sm); font: 500 16px/22px var(--font-voice); box-sizing: border-box; width: 100%')}>{t.guide}<span aria-hidden="true" style={css('position: absolute; left: 64px; bottom: -7px; width: 16px; height: 16px; background: var(--bubble-bg); transform: rotate(45deg); box-sizing: border-box')}></span></p>
+                    <Mascot pose={pose} size={150} style={{ marginLeft: 8 }} />
                   </aside>
                 )}
                 {s.G === 'card' && (
                   <aside aria-label="What happens next" style={css('display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 20px; border-radius: 16px; background: #FFFFFF; border: 2px solid #D4D4D8; text-align: center; box-sizing: border-box')}>
-                    <div aria-hidden="true" style={css('width: 110px; height: 110px; flex: none; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 600; color: #52525B; line-height: 1.3; padding: 8px; box-sizing: border-box')}>{mascot}</div>
-                    <span style={css('font-size: 15px; line-height: 1.55; color: #27272A')}>{t.guide}</span>
+                    <Mascot pose={pose} size={110} />
+                    <span style={css('font: 500 16px/22px var(--font-voice); color: var(--bubble-text)')}>{t.guide}</span>
                   </aside>
                 )}
               </div>
@@ -77,7 +78,7 @@ export default class Share extends React.Component {
             {s.sent && (
               <>
                 <section className="pop" role="status" style={css('display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: 20px; background: #FFFFFF; border: 2px solid #D4D4D8')}>
-                  <div aria-hidden="true" style={css('width: 96px; height: 96px; flex: none; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 11px; font-weight: 600; color: #52525B; line-height: 1.3; padding: 6px; box-sizing: border-box')}>Mascot will be here</div>
+                  <Mascot pose="thumbsUp" size={110} />
                   <div style={css('display: flex; flex-direction: column; gap: 6px')}><h2 style={css('margin: 0; font-size: 24px')}>Sent. Thanks for speaking up.</h2><span style={css('font-size: 16px; line-height: 1.5; color: #3F3F46')}>{t.sent}</span></div>
                 </section>
                 <div style={css('display: flex; gap: 10px; flex-wrap: wrap')}>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { css, sx } from '../lib/css.js';
 import Ico, { Lock } from '../lib/Ico.jsx';
+import { Mascot } from '../lib/brand.jsx';
 
 // IT2-E-MyVoice: the employee's own feedback list.
 const TI = { q: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01', i: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z', c: 'M4 5h16v11H8l-4 4z' };
@@ -112,7 +113,7 @@ export default class MyVoice extends React.Component {
 
           {s.empty && (
             <section style={css('margin-top: 12px; border: 2px dashed #D4D4D8; border-radius: 24px; padding: 48px 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: #FFFFFF')}>
-              <div aria-hidden="true" style={css('width: 110px; height: 110px; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; font-weight: 600; color: #52525B; line-height: 1.3; padding: 8px; box-sizing: border-box')}>Mascot will be here</div>
+              <Mascot pose="thinking" size={120} />
               <h2 style={css('margin: 0; font-size: 24px')}>Nothing here yet</h2>
               <p style={css('margin: 0; max-width: 440px; color: #3F3F46; line-height: 1.55')}>Questions, ideas and concerns you share show up here. Only you can see them.</p>
               <a href="#" onClick={goShare} {...sx('margin-top: 6px; min-height: 48px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 999px; background: #18181B; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 700')}>Share your first feedback</a>

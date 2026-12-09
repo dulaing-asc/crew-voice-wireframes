@@ -1,6 +1,57 @@
-body{margin:0}
+/* Global styles. Colours, type and shape come from the Crew Voice design system
+   (src/design-system/tokens.css and components/bundle.css). */
 
-.role-toggle{position:fixed;top:4px;right:8px;z-index:1000;display:inline-flex;gap:2px;padding:2px;border:1.5px solid #D4D4D8;border-radius:999px;background:#FFFFFF;font-family:Inter,system-ui,sans-serif}
-.role-toggle button{font:inherit;min-width:24px;min-height:22px;padding:0 6px;border:0;border-radius:999px;font-size:11px;cursor:pointer;background:transparent;color:#3F3F46;font-weight:600}
-.role-toggle button[aria-pressed="true"]{background:#18181B;color:#FFFFFF;font-weight:700}
-.role-toggle button[aria-pressed="false"]:hover{background:#F4F4F5}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-ui);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-optical-sizing:auto}
+::selection{background:var(--accent-butter);color:var(--text)}
+
+/* Headings use the narrower width of Bricolage Grotesque with slight negative tracking. */
+h1{font-stretch:86%;letter-spacing:-0.02em}
+h2{font-stretch:88%;letter-spacing:-0.015em}
+h3{font-stretch:90%;letter-spacing:-0.01em}
+
+/* Focus ring: 3px, 3px offset (design system). */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* Form fields: control outline at 3:1, ink focus. */
+textarea,input[type="text"],input[type="search"],input[type="date"],input[type="number"],input:not([type]),select{border-color:var(--border-strong) !important;background-color:var(--surface)}
+textarea::placeholder,input::placeholder{color:var(--text-muted);opacity:.8}
+
+/* Pressable pills. theme() marks them with --cv-press (how far the edge sinks)
+   and --cv-primary / --cv-quiet for the hover fill. */
+[style*="--cv-press"]{transition:background-color .15s,color .15s,transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+[style*="--cv-primary"]:hover{background:var(--primary-hover) !important;color:var(--on-primary) !important}
+[style*="--cv-quiet"]:hover{background:var(--highlight-soft) !important;color:var(--text) !important}
+[style*="--cv-press"]:active{transform:translateY(var(--cv-press))}
+[style*="--cv-primary"]:active{box-shadow:0 2px 0 var(--primary-edge) !important}
+[style*="--cv-quiet"]:active{box-shadow:0 1px 0 var(--border-strong) !important}
+[style*="--cv-press"][disabled],[style*="--cv-press"][aria-disabled="true"]{transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  [style*="--cv-press"]:active{transform:none}
+}
+
+/* Mascot image (Tilde). */
+.cv-mascot{width:var(--m-size,72px);height:var(--m-size,72px);flex:none;display:block;object-fit:contain}
+
+/* Dark mode: tokens.css swaps the semantic tokens under [data-theme="dark"] on <html>. */
+[data-theme="dark"]{color-scheme:dark}
+
+/* Wireframe annotations (blue notes, prototype state bars), readable in both themes. */
+:root{--note:#1F5FAE;--note-line:#A9C5EC;--note-bg:#F8FBFF}
+[data-theme="dark"]{--note:#9CC3F5;--note-line:#3D6596;--note-bg:#13283F}
+
+/* Logo: paper version on light grounds, ink version in dark mode. */
+.cv-logo-dark{display:none !important}
+[data-theme="dark"] .cv-logo-light{display:none !important}
+[data-theme="dark"] .cv-logo-dark{display:block !important}
+
+/* Prototype controls: theme switch and HR / Employee toggle. */
+.proto-controls{position:fixed;top:6px;right:8px;z-index:1000;display:flex;align-items:center;gap:6px}
+.theme-toggle{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:var(--stroke-control) solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm);cursor:pointer}
+.theme-toggle:hover{background:var(--highlight-soft)}
+.role-toggle{display:inline-flex;gap:2px;padding:2px;border:var(--stroke-control) solid var(--border-strong);border-radius:var(--radius-pill);background:var(--surface);box-shadow:var(--shadow-sm);font-family:var(--font-ui)}
+.role-toggle button{font:inherit;min-width:26px;min-height:24px;padding:0 7px;border:0;border-radius:var(--radius-pill);font-size:12px;cursor:pointer;background:transparent;color:var(--text);font-weight:650}
+.role-toggle button[aria-pressed="true"]{background:var(--selected-bg);color:var(--selected-text);font-weight:700}
+.role-toggle button[aria-pressed="false"]:hover{background:var(--highlight-soft)}

@@ -1,6 +1,7 @@
 import React from 'react';
 import { css, sx } from '../lib/css.js';
 import Ico, { Lock } from '../lib/Ico.jsx';
+import { Mascot } from '../lib/brand.jsx';
 import { RoleToggleContext } from '../lib/roleToggle.js';
 
 // IT2-E-Surveys: open surveys list, the full-screen answering flow and the thanks page.
@@ -68,7 +69,7 @@ export default class Surveys extends React.Component {
     const showNav = !full;
     // Answering takes over the whole screen, also when shown inside the app shell (it covers the shell's side menu).
     const rootStyle = (full ? 'position: fixed; inset: 0; z-index: 40; height: auto; ' : 'position: relative; height: 100vh; min-height: 720px; ') + 'overflow: hidden; background: ' + (full ? '#FFFFFF' : '#F4F4F5') + '; font-family: Inter, system-ui, sans-serif; color: #18181B; display: flex; align-items: stretch';
-    const mainStyle = 'flex: 1 1 0; min-width: 0; align-self: stretch; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; ' + (full ? 'gap: 0; padding: 0; background: #FFFFFF' : 'gap: 18px; padding: 24px 28px');
+    const mainStyle = 'flex: 1 1 0; min-width: 0; align-self: stretch; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; box-sizing: border-box; ' + (full ? 'gap: 0; padding: 0; background: var(--bg)' : 'gap: 18px; padding: 24px 28px');
     const innerStyle = 'width: 100%; display: flex; flex-direction: column; ' + (full ? 'flex: 1 1 auto; min-height: 100%' : 'gap: 18px');
     const noteStyle = 'color: #1F5FAE; font-size: 13px; line-height: 1.4; border-top: 1px dashed #A9C5EC; padding-top: 8px; ' + (full ? 'margin: 0 28px 16px' : 'margin-top: auto; margin-bottom: 52px');
 
@@ -95,7 +96,7 @@ export default class Surveys extends React.Component {
 
                 {openNow.length === 0 && (
                   <section style={css('border: 2px dashed #D4D4D8; border-radius: 24px; padding: 44px 32px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; background: #FFFFFF')}>
-                    <div aria-hidden="true" style={css('width: 110px; height: 110px; padding: 8px; font-size: 12px; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #52525B; line-height: 1.3; box-sizing: border-box')}>Mascot resting</div>
+                    <Mascot pose="thinking" size={120} />
                     <h2 style={css('margin: 0; font-size: 22px')}>No surveys open right now</h2>
                     <p style={css('margin: 0; max-width: 440px; color: #3F3F46; line-height: 1.55')}>New ones show up here, on Home and in Teams.</p>
                   </section>
@@ -142,9 +143,9 @@ export default class Surveys extends React.Component {
 
             {/* THANKS (full screen) */}
             {s.view === 'thanks' && (
-              <section role="status" style={css('flex: 1 1 auto; min-height: 100%; box-sizing: border-box; background: #FFFFFF; padding: 48px 28px; justify-content: center; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px')}>
-                <div aria-hidden="true" style={css('width: 96px; height: 96px; padding: 6px; font-size: 12px; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #52525B; line-height: 1.3; box-sizing: border-box')}>Mascot celebrating</div>
-                <h1 style={css('margin: 0; font-size: 28px')}>Thanks for answering!</h1>
+              <section role="status" style={css('flex: 1 1 auto; min-height: 100%; box-sizing: border-box; background: var(--bg); padding: 48px 28px; justify-content: center; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px')}>
+                <Mascot pose="thumbsUp" size={150} />
+                <h1 style={css('margin: 0; font-size: 40px; line-height: 44px; font-weight: 700')}>Thanks for answering!</h1>
                 <span style={css('font-size: 16px; line-height: 1.55; color: #3F3F46')}>66% of the crew have answered so far. Results are shared at the monthly meeting.</span>
                 <button type="button" onClick={toList} {...sx('margin-top: 4px; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: #18181B; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer')}>Back to Surveys</button>
               </section>

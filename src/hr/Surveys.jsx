@@ -2,6 +2,7 @@
 import React from 'react';
 import { css, sx } from '../lib/css.js';
 import Ico, { Lock } from '../lib/Ico.jsx';
+import { Spot } from '../lib/brand.jsx';
 import { TODAY, iso, fmt, addDays, IC, MIN, KIND, WORK_TEXTS, seed, blankBuilder, PRESETS, NOTES } from './surveysData.js';
 
 // IT2-HR-Surveys: survey lists, builder, survey pages, results and Reports and Trends.
@@ -498,7 +499,7 @@ export default class HRSurveys extends React.Component {
       <section key={tr.title} style={css(CARD)}>
         <div style={css('display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap')}><h2 style={css('margin: 0; font-size: 17px')}>{tr.title}</h2><span style={css('font-size: 14px; color: #3F3F46')}>{tr.latest}</span></div>
         <div role="img" aria-label={tr.aria} style={css('position: relative; height: ' + height + 'px; margin: 4px 8px 0 8px')}>
-          <svg viewBox="0 0 600 180" preserveAspectRatio="none" style={css('position: absolute; inset: 0; width: 100%; height: 150px')} aria-hidden="true"><line x1="0" x2="600" y1="10" y2="10" stroke="#E4E4E7"></line><line x1="0" x2="600" y1="75" y2="75" stroke="#E4E4E7"></line><line x1="0" x2="600" y1="140" y2="140" stroke="#E4E4E7"></line><path d={tr.d} fill="none" stroke="#18181B" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path></svg>
+          <svg viewBox="0 0 600 180" preserveAspectRatio="none" style={css('position: absolute; inset: 0; width: 100%; height: 150px')} aria-hidden="true"><line x1="0" x2="600" y1="10" y2="10" style={{ stroke: "var(--border)" }}></line><line x1="0" x2="600" y1="75" y2="75" style={{ stroke: "var(--border)" }}></line><line x1="0" x2="600" y1="140" y2="140" style={{ stroke: "var(--border)" }}></line><path d={tr.d} fill="none" stroke="#0E7C7B" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path></svg>
           {tr.pts.map((p, i) => (
             <React.Fragment key={i}>
               <span style={css(p.dot)}></span><span style={css(p.val)}>{p.v}</span><span style={css(p.lab)}>{p.label}</span>{withRange && <span style={css(p.lab2)}>{p.range}</span>}
@@ -521,7 +522,7 @@ export default class HRSurveys extends React.Component {
                 <>
                   {v.rpEmpty && (
                     <section aria-label="Reports and Trends" style={css('background: #FFFFFF; border: 2px dashed #A1A1AA; border-radius: 18px; padding: 56px 32px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center')}>
-                      <div aria-hidden="true" style={css('width: 64px; height: 64px; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; color: #52525B')}><Ico d="M4 20V10M10 20V4M16 20v-7M22 20H2" size={28} /></div>
+                      <Spot name="crew" size={120} />
                       <b style={css('font-size: 18px')}>No trends yet</b>
                       <span style={css('max-width: 460px; font-size: 14px; line-height: 1.55; color: #52525B')}>Trends and downloadable reports appear here once a recurring survey has closed its first round.</span>
                     </section>
@@ -576,7 +577,7 @@ export default class HRSurveys extends React.Component {
                     ))}
                     {v.noRows && (
                       <div style={css('padding: 48px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center')}>
-                        <div aria-hidden="true" style={css('width: 64px; height: 64px; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; color: #52525B')}><Ico d={IC.clip} size={28} /></div>
+                        <Spot name="survey" size={120} />
                         <b style={css('font-size: 18px')}>{v.emptyTitle}</b>
                         <span style={css('max-width: 440px; font-size: 14px; line-height: 1.55; color: #52525B')}>{v.emptyText}</span>
                         {v.emptyCta && <button type="button" onClick={v.newSurvey} {...sx('margin-top: 6px; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: #18181B; color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer')}>New survey</button>}
