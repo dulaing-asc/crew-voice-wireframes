@@ -1,0 +1,6 @@
+body{margin:0}
+
+.role-toggle{position:fixed;top:4px;right:8px;z-index:1000;display:inline-flex;gap:2px;padding:2px;border:1.5px solid #D4D4D8;border-radius:999px;background:#FFFFFF;font-family:Inter,system-ui,sans-serif}
+.role-toggle button{font:inherit;min-height:22px;padding:0 10px;border:0;border-radius:999px;font-size:11px;cursor:pointer;background:transparent;color:#3F3F46;font-weight:600}
+.role-toggle button[aria-pressed="true"]{background:#18181B;color:#FFFFFF;font-weight:700}
+.role-toggle button[aria-pressed="false"]:hover{background:#F4F4F5}

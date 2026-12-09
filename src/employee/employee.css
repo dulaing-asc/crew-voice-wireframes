@@ -1,0 +1,57 @@
+/* Shell (IT2-E-Proto) */
+.it2p button{font:inherit}
+.it2p nav button{transition:background .12s}
+.it2p nav button:not([aria-current="page"]):hover{background:#F4F4F5 !important}
+
+/* Shared by Home, Share and My voice (.it2e) */
+.it2e button,.it2e textarea{font:inherit}
+.it2e a{color:inherit}
+
+/* Home (IT2-E01) */
+.it2e.eh .tile{transition:border-color .12s,background .12s,transform .12s}
+.it2e.eh .tile:hover,.it2e.eh .tile:focus-visible{background:#FAFAFA;border-color:#18181B !important;transform:translateY(-2px)}
+.it2e.eh section[aria-label="Open surveys"] a{transition:background .12s}
+.it2e.eh section[aria-label="Open surveys"] a:hover,.it2e.eh section[aria-label="Open surveys"] a:focus-visible{background:#D4D4D8 !important}
+.it2e.eh div[aria-label="Demo states"] button:hover{border-color:#1F5FAE !important}
+.it2e.eh .ovb{transition:background .12s,color .12s}
+.it2e.eh .ovb:hover,.it2e.eh .ovb:focus-visible{background:#18181B !important;color:#FFFFFF !important}
+.it2e.eh .toast{animation:it2t .2s ease}
+@keyframes it2t{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* Share feedback (IT2-E-Share) */
+.it2e.es .ty:hover{background:#FAFAFA}
+.it2e.es .ty[aria-checked="true"]:hover{background:#F4F4F5}
+.it2e.es textarea:focus-visible{outline:2px solid #18181B;outline-offset:2px}
+.it2e.es .pop{animation:it2p .25s ease}
+@keyframes it2p{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.it2e.es main a[data-s*="background: #18181B"],.it2e.es main button[data-s*="background: #18181B"]{transition:background .12s}
+.it2e.es main a[data-s*="background: #18181B"]:hover,.it2e.es main button[data-s*="background: #18181B"]:hover{background:#3F3F46 !important}
+.it2e.es main a[data-s*="border: 2px solid #18181B"]:hover,.it2e.es main button[data-s*="border: 2px solid #18181B"]:hover{background:#18181B !important;color:#FFFFFF !important}
+.it2e.es .ty{transition:border-color .12s,background .12s}
+.it2e.es .ty:hover{border-color:#18181B !important}
+.it2e.es div[role="group"][aria-label="Show"] button:hover{border-color:#18181B !important}
+
+/* My voice (IT2-E-MyVoice) */
+.it2e.ev textarea:focus-visible{outline:2px solid #18181B;outline-offset:2px}
+.it2e.ev .pop{animation:it2p .25s ease}
+.it2e.ev .mvr:hover{background:#FAFAFA !important}
+.it2e.ev .mvr.u:hover{background:#ECECEE !important}
+.it2e.ev .dr{animation:it2d .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes it2d{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.it2e.ev main a[data-s*="background: #18181B"],.it2e.ev main button[data-s*="background: #18181B"]{transition:background .12s}
+.it2e.ev main a[data-s*="background: #18181B"]:hover,.it2e.ev main button[data-s*="background: #18181B"]:hover{background:#3F3F46 !important}
+.it2e.ev main a[data-s*="border: 2px solid #18181B"]:hover,.it2e.ev main button[data-s*="border: 2px solid #18181B"]:hover{background:#18181B !important;color:#FFFFFF !important}
+.it2e.ev div[role="group"][aria-label="Show"] button{transition:background .15s,color .15s}
+.it2e.ev div[role="group"][aria-label="Show"] button[aria-pressed="false"]:hover{background:#E4E4E7 !important}
+
+/* Surveys (IT2-E-Surveys) */
+.it2v button,.it2v input,.it2v textarea{font:inherit}
+.it2v a{color:inherit}
+.it2v .opt{transition:border-color .12s,background .12s}
+.it2v .opt[aria-checked="false"]:hover{border-color:#18181B}
+.it2v main button[data-s*="background: #18181B"]{transition:background .12s}
+.it2v main button[data-s*="background: #18181B"]:hover{background:#3F3F46 !important}
+.it2v .sec:hover{border-color:#18181B !important}
+.it2v .tab[aria-selected="false"]:hover{color:#18181B !important}
+.it2v .toast{animation:it2vt .2s ease}
+@keyframes it2vt{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}

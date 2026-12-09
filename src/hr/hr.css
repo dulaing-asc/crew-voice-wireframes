@@ -1,0 +1,43 @@
+/* Feedback, Topics (IT2-HR-Feedback) */
+.it2 button{font:inherit}
+.it2 .rw:hover{background:#FAFAFA}
+.it2 .ftab:hover{color:#18181B !important}
+.it2 .btn-sec:hover{border-color:#18181B !important;background:#F4F4F5 !important}
+.it2 .fsel:hover{border-color:#71717A !important}
+.it2 .rw.u:hover{background:#ECECEE}
+.it2 .rw .cb{opacity:1}
+.it2 .hd .cb{opacity:1}
+.it2 .pinb svg path{transition:fill .12s,stroke .12s}
+.it2 .sortb:hover{background:#E4E4E7 !important}
+.it2 .icb{color:#A1A1AA !important;transition:color .12s}
+.it2 .icb:hover,.it2 .icb:focus-visible{color:#18181B !important}
+.it2 .btn-o:hover{background:#18181B !important;color:#FFFFFF !important}
+.it2 .bpin svg path{transition:fill .12s}
+.it2 .bpin:hover svg path{fill:#FFFFFF}
+.it2 .bpin[aria-pressed="true"]:hover svg path{fill:#71717A}
+.it2 .bpin:focus-visible{outline:2px solid #FFFFFF;outline-offset:1px}
+.it2 .pinb:hover svg path{fill:#18181B;stroke:#18181B}
+.it2 .pinb[aria-pressed="true"]:hover svg path{fill:#A1A1AA;stroke:#71717A}
+.it2 .pinb:focus-visible{outline:2px solid #18181B;outline-offset:1px}
+.it2 .rw:hover .cb,.it2 .rw .cb:focus-visible,.it2 .rw .cb.on,.it2 .hd:hover .cb,.it2 .hd .cb:focus-visible,.it2 .hd .cb.on{opacity:1}
+.it2 .rw.fl{animation:it2fl 4s ease-out}
+@keyframes it2fl{0%,70%{background:#D4D4D8;box-shadow:inset 5px 0 0 #18181B}100%{box-shadow:inset 0 0 0 #18181B}}
+.it2 .dr{animation:it2in .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes it2in{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+.tprow:hover{background:#F4F4F5}.tprow .tpic{color:#A1A1AA}.tprow:hover .tpic{color:#18181B}.tpic:hover{background:#E4E4E7 !important}
+.ntrow:hover{background:#F4F4F5}.mi:hover{background:#F4F4F5 !important}.tprow.tpfl{animation:it2fl 4s ease-out}
+
+/* Surveys, Reports and Trends (IT2-HR-Surveys) */
+.it2s button,.it2s input,.it2s select,.it2s textarea{font:inherit}
+.it2s a{color:inherit}
+.it2s .rw{background:#FFFFFF;transition:background .12s}
+.it2s .rw:hover,.it2s .rw:focus-visible{background:#F4F4F5}
+.it2s .qi{color:#71717A;background:transparent}
+.it2s .sec:hover{border-color:#18181B !important}
+.it2s .chip:hover{border-color:#18181B !important}
+.it2s .tab[aria-selected="false"]:hover{color:#18181B !important}
+.it2s main button[data-s*="background: #18181B"]{transition:background .12s}
+.it2s main button[data-s*="background: #18181B"]:hover{background:#3F3F46 !important}
+.it2s .qi:hover,.it2s .qi:focus-visible{color:#18181B;background:#F4F4F5}
+.it2s .toast{animation:it2st .2s ease}
+@keyframes it2st{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
