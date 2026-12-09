@@ -394,7 +394,7 @@ export default class Feedback extends React.Component {
           </div>
         )}
 
-        <div role="group" aria-label="Prototype state (not part of the design)" style={css('position: fixed; bottom: 16px; left: 16px; z-index: 8; white-space: nowrap; display: flex; align-items: center; gap: 4px; padding: 6px 10px; border: 1px dashed #A9C5EC; border-radius: 10px; background: #F8FBFF; color: #1F5FAE; font-size: 11px')}>
+        <div role="group" aria-label="Prototype state (not part of the design)" style={css('position: fixed; bottom: 16px; right: 16px; z-index: 8; white-space: nowrap; display: flex; align-items: center; gap: 4px; padding: 6px 10px; border: 1px dashed #A9C5EC; border-radius: 10px; background: #F8FBFF; color: #1F5FAE; font-size: 11px')}>
           <span style={css('font-weight: 700; letter-spacing: 0.06em; margin-right: 8px')}>PROTOTYPE STATE</span><span style={css('margin-right: 2px')}>Signed in as</span>
           {roleOpts.map((o) => <button key={o.label} type="button" onClick={o.pick} aria-pressed={o.pressed} style={css(o.style)}>{o.label}</button>)}
         </div>
