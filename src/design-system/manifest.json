@@ -1,0 +1,1514 @@
+{
+  "manifestVersion": 3,
+  "name": "Crew Voice",
+  "namespace": "CrewVoice",
+  "files": [
+    "assets/Illustrations/README.md",
+    "assets/Interface icons/README.md",
+    "assets/Logo/README.md",
+    "assets/Mascot alternatives/README.md",
+    "assets/Mascot/README.md",
+    "assets/Navigation icons/README.md",
+    "assets/Status markers/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Chip/README.md",
+    "components/EmptyState/README.md",
+    "components/Logo/README.md",
+    "components/MascotMessage/README.md",
+    "components/StatusPill/README.md",
+    "components/Toast/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Pill buttons with a pressable bottom edge: the solid edge from the wireframes sinks to 2px when pressed, so the button feels like a real key."
+    },
+    {
+      "name": "Card",
+      "group": "Surfaces",
+      "summary": "Soft surfaces that hold one thing: a survey, an update, a privacy note, a feedback item."
+    },
+    {
+      "name": "Chip",
+      "group": "Selection",
+      "summary": "Pill-shaped toggles for filters and quick choices, with a small 3px pressable edge."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "What a list shows when there's nothing in it yet: the mascot (tilde-thinking, or tilde-calm on serious screens), an honest line, and at most one action."
+    },
+    {
+      "name": "Logo",
+      "group": "Brand",
+      "summary": "The Bubble o wordmark as it appears on light and dark grounds: logo-wordmark.svg on paper and light surfaces, logo-wordmark-on-ink.svg on ink and every dark-mo…"
+    },
+    {
+      "name": "MascotMessage",
+      "group": "Mascot",
+      "summary": "The mascot speaking: a mascot slot plus one speech bubble with a tail, written in the voice font (Shantell Sans)."
+    },
+    {
+      "name": "StatusPill",
+      "group": "Status",
+      "summary": "Read-only pills that show where a piece of feedback stands: New, In progress, On hold, Actioned, Answered, Closed."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "A short confirmation that appears at the bottom of the screen and leaves on its own."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logo",
+      "tile": "l",
+      "order": [
+        "logo-wordmark.svg",
+        "logo-wordmark-on-ink.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logo/logo-wordmark.svg",
+          "id": "1a287f31ca921fec0bdd12f426a666f4"
+        },
+        {
+          "path": "assets/Logo/logo-wordmark-on-ink.svg",
+          "id": "5c303415faf58427df10608289b4e8bf"
+        }
+      ]
+    },
+    {
+      "name": "Mascot",
+      "tile": "l",
+      "order": [
+        "tilde-hello.svg",
+        "tilde-eyes-closed.svg",
+        "tilde-thumbs-up.svg",
+        "tilde-thinking.svg",
+        "tilde-calm.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Mascot/tilde-hello.svg",
+          "id": "2b10daa3f4527f0f13643f83ead83cad"
+        },
+        {
+          "path": "assets/Mascot/tilde-eyes-closed.svg",
+          "id": "175e57150dc9ac6948ac3eedf7f23495"
+        },
+        {
+          "path": "assets/Mascot/tilde-thumbs-up.svg",
+          "id": "6ece9d8c3af23bfebb2670bec0036a32"
+        },
+        {
+          "path": "assets/Mascot/tilde-thinking.svg",
+          "id": "fa18a5e5ec0cd37399ea8aa8d23a5603"
+        },
+        {
+          "path": "assets/Mascot/tilde-calm.svg",
+          "id": "83f305430692965abbf497fc5f953bcf"
+        }
+      ]
+    },
+    {
+      "name": "Mascot alternatives",
+      "order": [
+        "otto-plush-hello.svg",
+        "otto-plush-eyes-closed.svg",
+        "otto-plush-thumbs-up.svg",
+        "otto-plush-thinking.svg",
+        "otto-plush-calm.svg",
+        "tala-plush-hello.svg",
+        "tala-plush-eyes-closed.svg",
+        "tala-plush-thumbs-up.svg",
+        "tala-plush-thinking.svg",
+        "tala-plush-calm.svg",
+        "ulla-lamb-hello.svg",
+        "ulla-lamb-eyes-closed.svg",
+        "ulla-lamb-thumbs-up.svg",
+        "ulla-lamb-thinking.svg",
+        "ulla-lamb-calm.svg",
+        "tala-idle.svg",
+        "tala-happy.svg",
+        "tala-covering-eyes.svg",
+        "otto-idle.svg",
+        "otto-happy.svg",
+        "otto-covering-eyes.svg",
+        "lumi-idle.svg",
+        "lumi-happy.svg",
+        "lumi-covering-eyes.svg",
+        "bo-boat-hello.svg",
+        "bo-boat-listening.svg",
+        "bo-boat-thumbs-up.svg",
+        "bo-boat-thinking.svg",
+        "mio-note-hello.svg",
+        "mio-note-listening.svg",
+        "mio-note-thumbs-up.svg",
+        "mio-note-thinking.svg",
+        "tuki-turtle-hello.svg",
+        "tuki-turtle-listening.svg",
+        "tuki-turtle-thumbs-up.svg",
+        "tuki-turtle-thinking.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Mascot alternatives/otto-plush-hello.svg",
+          "id": "ab64e5dcafca6ff15058edefb5e6b0a5"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-plush-eyes-closed.svg",
+          "id": "30f4c65714a3f46bf7e16ae963bbd047"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-plush-thumbs-up.svg",
+          "id": "5bb1338460682883486a8114934b131c"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-plush-thinking.svg",
+          "id": "042e35359e01396f1357a7a5b3b99c96"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-plush-calm.svg",
+          "id": "e8c8caf5736625732703eeff827ef287"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-plush-hello.svg",
+          "id": "c1440680f68a4aebcbc6b5a886c60fff"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-plush-eyes-closed.svg",
+          "id": "30d9df8e63264b6535915178d011cc95"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-plush-thumbs-up.svg",
+          "id": "fa2ea49394449b0c1cc58f006f64cca7"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-plush-thinking.svg",
+          "id": "f73b0d37f41f69124ea5c8fa9f878a70"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-plush-calm.svg",
+          "id": "f64614319fc214f2308dafd80d229463"
+        },
+        {
+          "path": "assets/Mascot alternatives/ulla-lamb-hello.svg",
+          "id": "92dd0597f6876053fcb1ab7a27ba73d1"
+        },
+        {
+          "path": "assets/Mascot alternatives/ulla-lamb-eyes-closed.svg",
+          "id": "2e1e8ebdcf0af36e197f3be14d1e77c6"
+        },
+        {
+          "path": "assets/Mascot alternatives/ulla-lamb-thumbs-up.svg",
+          "id": "8f6c5567f59d915e86e57e66efda8a59"
+        },
+        {
+          "path": "assets/Mascot alternatives/ulla-lamb-thinking.svg",
+          "id": "a066db992da696b80f2fcd7828351af2"
+        },
+        {
+          "path": "assets/Mascot alternatives/ulla-lamb-calm.svg",
+          "id": "d3fdd6e57a0c507e239fcf0e41c754aa"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-idle.svg",
+          "id": "dde431a137ed131ec61fb53643216f6e"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-happy.svg",
+          "id": "d452aaf8a412eb2e0438588e313130e2"
+        },
+        {
+          "path": "assets/Mascot alternatives/tala-covering-eyes.svg",
+          "id": "2415c4c1d15b8b41ac22cc3345f01070"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-idle.svg",
+          "id": "9e51677a5a53def97a02597b39a3e454"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-happy.svg",
+          "id": "b49c63d28955eb88ddc996d60d1b26a2"
+        },
+        {
+          "path": "assets/Mascot alternatives/otto-covering-eyes.svg",
+          "id": "861b8e23b09608e4fd182ef4edf84868"
+        },
+        {
+          "path": "assets/Mascot alternatives/lumi-idle.svg",
+          "id": "e50b6895fb8c9b794a6d1c826eeef31d"
+        },
+        {
+          "path": "assets/Mascot alternatives/lumi-happy.svg",
+          "id": "ba5fc54003518f37b56a4006c2e000b4"
+        },
+        {
+          "path": "assets/Mascot alternatives/lumi-covering-eyes.svg",
+          "id": "cc965344c5e62c7e45aacdaf58ea8c86"
+        },
+        {
+          "path": "assets/Mascot alternatives/bo-boat-hello.svg",
+          "id": "a70237b3c164bb7570f95f006635ca28"
+        },
+        {
+          "path": "assets/Mascot alternatives/bo-boat-listening.svg",
+          "id": "b7c2e78ce0e834d897c78d9445453ca9"
+        },
+        {
+          "path": "assets/Mascot alternatives/bo-boat-thumbs-up.svg",
+          "id": "88c3306aeff398d609f9e7a7201aed10"
+        },
+        {
+          "path": "assets/Mascot alternatives/bo-boat-thinking.svg",
+          "id": "5f6ec8525e085d693d0b31808c903419"
+        },
+        {
+          "path": "assets/Mascot alternatives/mio-note-hello.svg",
+          "id": "159f871506ec4ec81f48e8e7d5e6888c"
+        },
+        {
+          "path": "assets/Mascot alternatives/mio-note-listening.svg",
+          "id": "747efb361fcf6e9e985c9f485867a825"
+        },
+        {
+          "path": "assets/Mascot alternatives/mio-note-thumbs-up.svg",
+          "id": "e0fc015ac7094ba3638e8abc2de51141"
+        },
+        {
+          "path": "assets/Mascot alternatives/mio-note-thinking.svg",
+          "id": "ab18413936210308af2349c1514fc3df"
+        },
+        {
+          "path": "assets/Mascot alternatives/tuki-turtle-hello.svg",
+          "id": "e2b38f7eadc87de21c4e984a68fde8aa"
+        },
+        {
+          "path": "assets/Mascot alternatives/tuki-turtle-listening.svg",
+          "id": "297c784316bba99d1e51180f35695d65"
+        },
+        {
+          "path": "assets/Mascot alternatives/tuki-turtle-thumbs-up.svg",
+          "id": "f9098df008e42cf7a2e069cbca99b407"
+        },
+        {
+          "path": "assets/Mascot alternatives/tuki-turtle-thinking.svg",
+          "id": "222f2d1d74f3c20be3d84591eabcd979"
+        }
+      ]
+    },
+    {
+      "name": "Illustrations",
+      "order": [
+        "spot-speak-up.svg",
+        "spot-sealed-note.svg",
+        "spot-sent.svg",
+        "spot-privacy-shield.svg",
+        "spot-survey.svg",
+        "spot-crew-circle.svg",
+        "spot-the-crew.svg",
+        "spot-actioned.svg",
+        "spot-private-report.svg",
+        "spot-all-caught-up.svg",
+        "spot-thinking.svg",
+        "spot-conversation.svg",
+        "moment-sent-on-ink.svg",
+        "moment-crew-progress-on-ink.svg",
+        "moment-all-caught-up-on-ink.svg",
+        "moment-private-report-on-ink.svg",
+        "bubble-playful.svg",
+        "bubble-friendly.svg",
+        "bubble-calm.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Illustrations/spot-speak-up.svg",
+          "id": "b3e68c1c0e4caa258c5aa065fcc53171"
+        },
+        {
+          "path": "assets/Illustrations/spot-sealed-note.svg",
+          "id": "37331f9e71b45c1ff4af9dd5b252e512"
+        },
+        {
+          "path": "assets/Illustrations/spot-sent.svg",
+          "id": "859418c39362b50ebd42467314f4fc1f"
+        },
+        {
+          "path": "assets/Illustrations/spot-privacy-shield.svg",
+          "id": "15e2f0b3c4d98a6674154e6688e451aa"
+        },
+        {
+          "path": "assets/Illustrations/spot-survey.svg",
+          "id": "c1c9456650e6711220c482aad76394db"
+        },
+        {
+          "path": "assets/Illustrations/spot-crew-circle.svg",
+          "id": "2a7385c2933a6a209d396e0397902598"
+        },
+        {
+          "path": "assets/Illustrations/spot-the-crew.svg",
+          "id": "e366367fcbbc6c3a3088b9e7d374c0bd"
+        },
+        {
+          "path": "assets/Illustrations/spot-actioned.svg",
+          "id": "1415cdf68b0b182416a36ed12ea83d5d"
+        },
+        {
+          "path": "assets/Illustrations/spot-private-report.svg",
+          "id": "64755c24580742daa00c3798d199972f"
+        },
+        {
+          "path": "assets/Illustrations/spot-all-caught-up.svg",
+          "id": "bc74474b7fb09639875ffb1a38859a31"
+        },
+        {
+          "path": "assets/Illustrations/spot-thinking.svg",
+          "id": "138de096b8f1a8015a83ae3a4ddae40c"
+        },
+        {
+          "path": "assets/Illustrations/spot-conversation.svg",
+          "id": "56276b7375acb4fd7771ee29559b8730"
+        },
+        {
+          "path": "assets/Illustrations/moment-sent-on-ink.svg",
+          "id": "d2c2386ff04bdf42b0c82cd6bd89041f"
+        },
+        {
+          "path": "assets/Illustrations/moment-crew-progress-on-ink.svg",
+          "id": "934dae28db1c26200c00104c7e993255"
+        },
+        {
+          "path": "assets/Illustrations/moment-all-caught-up-on-ink.svg",
+          "id": "75c59e149c57bd9d8621d65b5bdc0f67"
+        },
+        {
+          "path": "assets/Illustrations/moment-private-report-on-ink.svg",
+          "id": "be734b3baddc46a50c30df745fc9c036"
+        },
+        {
+          "path": "assets/Illustrations/bubble-playful.svg",
+          "id": "5215d18dc311840d357f8485b9810cff"
+        },
+        {
+          "path": "assets/Illustrations/bubble-friendly.svg",
+          "id": "f83f19e13361654019960c2c7a99931f"
+        },
+        {
+          "path": "assets/Illustrations/bubble-calm.svg",
+          "id": "c4d210127e58a4493cb62c0af1cadbb6"
+        }
+      ]
+    },
+    {
+      "name": "Navigation icons",
+      "tile": "s",
+      "order": [
+        "nav-home.svg",
+        "nav-share-feedback.svg",
+        "nav-my-inbox.svg",
+        "nav-surveys.svg",
+        "nav-report-a-concern.svg",
+        "nav-updates.svg",
+        "nav-feedback.svg",
+        "nav-cases.svg",
+        "nav-themes.svg",
+        "nav-monthly-report.svg",
+        "nav-settings.svg",
+        "nav-help.svg",
+        "nav-sign-out.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Navigation icons/nav-home.svg",
+          "id": "220d78d1cdd452e9595cb9a5c964f402"
+        },
+        {
+          "path": "assets/Navigation icons/nav-share-feedback.svg",
+          "id": "524e0558734cff5678436ddd9b7c78fe"
+        },
+        {
+          "path": "assets/Navigation icons/nav-my-inbox.svg",
+          "id": "90e1d35126e2d6ec535036a3b208c3bc"
+        },
+        {
+          "path": "assets/Navigation icons/nav-surveys.svg",
+          "id": "a4d288c32a4032a836b1be5a5351e6f7"
+        },
+        {
+          "path": "assets/Navigation icons/nav-report-a-concern.svg",
+          "id": "d1b1e89b0d7b9fbea2f3213036a3d377"
+        },
+        {
+          "path": "assets/Navigation icons/nav-updates.svg",
+          "id": "ade21ce46263fd17338c99667ebe6774"
+        },
+        {
+          "path": "assets/Navigation icons/nav-feedback.svg",
+          "id": "9b48dd7ab3e12a726445e66190e726a8"
+        },
+        {
+          "path": "assets/Navigation icons/nav-cases.svg",
+          "id": "fa3601f78eaf55be150edd5e286e49f6"
+        },
+        {
+          "path": "assets/Navigation icons/nav-themes.svg",
+          "id": "29c3ae7a114ac46f92f6f2bb3b0ed589"
+        },
+        {
+          "path": "assets/Navigation icons/nav-monthly-report.svg",
+          "id": "7853827ca76b5688945527810d876fba"
+        },
+        {
+          "path": "assets/Navigation icons/nav-settings.svg",
+          "id": "ef33f674474993959096889635af8e1c"
+        },
+        {
+          "path": "assets/Navigation icons/nav-help.svg",
+          "id": "7fe3e3b595d453e955543f1b2f891e04"
+        },
+        {
+          "path": "assets/Navigation icons/nav-sign-out.svg",
+          "id": "e81dba61a6457f1c8ae1115e81e2fb7a"
+        }
+      ]
+    },
+    {
+      "name": "Interface icons",
+      "tile": "xs",
+      "order": [
+        "home.svg",
+        "share.svg",
+        "inbox.svg",
+        "survey.svg",
+        "report.svg",
+        "lock.svg",
+        "crew.svg",
+        "bell.svg",
+        "search.svg",
+        "filter.svg",
+        "sort.svg",
+        "plus.svg",
+        "close.svg",
+        "check.svg",
+        "edit.svg",
+        "delete.svg",
+        "more.svg",
+        "back.svg",
+        "forward.svg",
+        "chevron-down.svg",
+        "chevron-right.svg",
+        "external.svg",
+        "link.svg",
+        "send.svg",
+        "attach.svg",
+        "export.svg",
+        "copy.svg",
+        "reply.svg",
+        "calendar.svg",
+        "clock.svg",
+        "info.svg",
+        "warning.svg",
+        "help.svg",
+        "settings.svg",
+        "sign-out.svg",
+        "dark.svg",
+        "light.svg",
+        "thumbs-up.svg",
+        "idea.svg",
+        "question.svg",
+        "theme.svg",
+        "chart.svg",
+        "archive.svg",
+        "pause.svg",
+        "new.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Interface icons/home.svg",
+          "id": "b79ddbeaf7134280f39c872d1f804899"
+        },
+        {
+          "path": "assets/Interface icons/share.svg",
+          "id": "5e8d215452d037f3fc35a4c0f22a555a"
+        },
+        {
+          "path": "assets/Interface icons/inbox.svg",
+          "id": "4e6f64d8b2bcaa4962ce9fd2f336babc"
+        },
+        {
+          "path": "assets/Interface icons/survey.svg",
+          "id": "cc6fade18507de5fa650572c02d4292e"
+        },
+        {
+          "path": "assets/Interface icons/report.svg",
+          "id": "1e298ce4c6a0deedbe5b9f388fcfb53f"
+        },
+        {
+          "path": "assets/Interface icons/lock.svg",
+          "id": "b7805a13d2561f6d3b0f5f4758a88db3"
+        },
+        {
+          "path": "assets/Interface icons/crew.svg",
+          "id": "4b19428d2f1bde50da70d7e2a2ce1404"
+        },
+        {
+          "path": "assets/Interface icons/bell.svg",
+          "id": "f99f640ac826a3e1eac362fb51f8338d"
+        },
+        {
+          "path": "assets/Interface icons/search.svg",
+          "id": "644822b29a844772ad50e6d8a4030bbf"
+        },
+        {
+          "path": "assets/Interface icons/filter.svg",
+          "id": "9be420b14c09a894f2175da656d03274"
+        },
+        {
+          "path": "assets/Interface icons/sort.svg",
+          "id": "5e10e6e96e8e62c51b1c30bf274597c3"
+        },
+        {
+          "path": "assets/Interface icons/plus.svg",
+          "id": "8ca9a377151d7fbe74db79eb99d3a940"
+        },
+        {
+          "path": "assets/Interface icons/close.svg",
+          "id": "642c9152b022591a313f528a91dc945d"
+        },
+        {
+          "path": "assets/Interface icons/check.svg",
+          "id": "2153eeaa0fd25632fb27593d034a9c98"
+        },
+        {
+          "path": "assets/Interface icons/edit.svg",
+          "id": "49fcf272433f4609e8db8542a6dfbdc6"
+        },
+        {
+          "path": "assets/Interface icons/delete.svg",
+          "id": "72d2ff422a1bba1580d25b9ef5f775a6"
+        },
+        {
+          "path": "assets/Interface icons/more.svg",
+          "id": "4dca2696ebfa8d4801ab3bfc47b36135"
+        },
+        {
+          "path": "assets/Interface icons/back.svg",
+          "id": "7e879a4aaf8c8a69fa971bf903d1aa94"
+        },
+        {
+          "path": "assets/Interface icons/forward.svg",
+          "id": "e799cfc0ae867a66039e19af6d0b1108"
+        },
+        {
+          "path": "assets/Interface icons/chevron-down.svg",
+          "id": "787e334eae9a425096be96ca29659b1e"
+        },
+        {
+          "path": "assets/Interface icons/chevron-right.svg",
+          "id": "ee60b280319b2cd107400324c55f72e8"
+        },
+        {
+          "path": "assets/Interface icons/external.svg",
+          "id": "cef0a1329058a17991bd3cba30b1b30b"
+        },
+        {
+          "path": "assets/Interface icons/link.svg",
+          "id": "c5b06071f1c1f0c9f49bdd5f3dd5d4f8"
+        },
+        {
+          "path": "assets/Interface icons/send.svg",
+          "id": "83b193738e7213a72332a5fb2cd5e75c"
+        },
+        {
+          "path": "assets/Interface icons/attach.svg",
+          "id": "c90f5118308f9c6a2de331a7c665e0d1"
+        },
+        {
+          "path": "assets/Interface icons/export.svg",
+          "id": "838b937fcac149670b2329b0624501d4"
+        },
+        {
+          "path": "assets/Interface icons/copy.svg",
+          "id": "01fab85df3d9dc52d8f76a174b7eee9e"
+        },
+        {
+          "path": "assets/Interface icons/reply.svg",
+          "id": "086f94de96602e37148c10d962188059"
+        },
+        {
+          "path": "assets/Interface icons/calendar.svg",
+          "id": "7c0a4694e5e7d0c5a3ae46ec869b1338"
+        },
+        {
+          "path": "assets/Interface icons/clock.svg",
+          "id": "c8e57861b62885d9df0b3d5654991b8f"
+        },
+        {
+          "path": "assets/Interface icons/info.svg",
+          "id": "8cfb3b2b5e052293db149f10a5c33534"
+        },
+        {
+          "path": "assets/Interface icons/warning.svg",
+          "id": "6a07c492055effbfe58076c2bfb36780"
+        },
+        {
+          "path": "assets/Interface icons/help.svg",
+          "id": "3bd891d50a4ec7bcf4ada98bd7d208a8"
+        },
+        {
+          "path": "assets/Interface icons/settings.svg",
+          "id": "4fc08b3d76dd78024e2cf04ac91da070"
+        },
+        {
+          "path": "assets/Interface icons/sign-out.svg",
+          "id": "a5722f3d0d4e03c9d6772c6d55121ea0"
+        },
+        {
+          "path": "assets/Interface icons/dark.svg",
+          "id": "4e2e29e7e04643b04f59f22af16b5288"
+        },
+        {
+          "path": "assets/Interface icons/light.svg",
+          "id": "f3a52107ac943f5dcb88a8eedde63c72"
+        },
+        {
+          "path": "assets/Interface icons/thumbs-up.svg",
+          "id": "7d6cccdcc0006f6fabcb502615d5dde4"
+        },
+        {
+          "path": "assets/Interface icons/idea.svg",
+          "id": "43fb7210f82d78f5412aa081d35b0f38"
+        },
+        {
+          "path": "assets/Interface icons/question.svg",
+          "id": "aee5821d4635a508ace9612f3eb17fc6"
+        },
+        {
+          "path": "assets/Interface icons/theme.svg",
+          "id": "16f1e8f666cc9e26634465adf39c3292"
+        },
+        {
+          "path": "assets/Interface icons/chart.svg",
+          "id": "c72414dead68b8a44967618adb521231"
+        },
+        {
+          "path": "assets/Interface icons/archive.svg",
+          "id": "2ccb90cc641f8940f266e21953daaf5c"
+        },
+        {
+          "path": "assets/Interface icons/pause.svg",
+          "id": "4ab1c4d0f14b7ec6f51d1825fd969e01"
+        },
+        {
+          "path": "assets/Interface icons/new.svg",
+          "id": "20c5d1ff37b27aa9e638a16a5dde09fb"
+        }
+      ]
+    },
+    {
+      "name": "Status markers",
+      "tile": "xs",
+      "order": [
+        "status-new.svg",
+        "status-in-progress.svg",
+        "status-on-hold.svg",
+        "status-actioned.svg",
+        "status-answered.svg",
+        "status-closed.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Status markers/status-new.svg",
+          "id": "1acc630bd805d6a8df549de825618313"
+        },
+        {
+          "path": "assets/Status markers/status-in-progress.svg",
+          "id": "50dd93f876f9bf1a76725e01df2fef94"
+        },
+        {
+          "path": "assets/Status markers/status-on-hold.svg",
+          "id": "6cf7bc3defa2e41155759610656a1087"
+        },
+        {
+          "path": "assets/Status markers/status-actioned.svg",
+          "id": "aa18ad2bd96c3fe1d369e7fc4c6b7dbd"
+        },
+        {
+          "path": "assets/Status markers/status-answered.svg",
+          "id": "f6de8c1ad70e4d6c03bf4644c83c857a"
+        },
+        {
+          "path": "assets/Status markers/status-closed.svg",
+          "id": "3c2abdba88671208df42301a19e11a98"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Illustrations/bubble-calm.svg": {
+        "store": "blob",
+        "id": "c4d210127e58a4493cb62c0af1cadbb6",
+        "bytes": 744,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/bubble-friendly.svg": {
+        "store": "blob",
+        "id": "f83f19e13361654019960c2c7a99931f",
+        "bytes": 1026,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/bubble-playful.svg": {
+        "store": "blob",
+        "id": "5215d18dc311840d357f8485b9810cff",
+        "bytes": 1875,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/moment-all-caught-up-on-ink.svg": {
+        "store": "blob",
+        "id": "75c59e149c57bd9d8621d65b5bdc0f67",
+        "bytes": 1713,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/moment-crew-progress-on-ink.svg": {
+        "store": "blob",
+        "id": "934dae28db1c26200c00104c7e993255",
+        "bytes": 4367,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/moment-private-report-on-ink.svg": {
+        "store": "blob",
+        "id": "be734b3baddc46a50c30df745fc9c036",
+        "bytes": 1046,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/moment-sent-on-ink.svg": {
+        "store": "blob",
+        "id": "d2c2386ff04bdf42b0c82cd6bd89041f",
+        "bytes": 4013,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-actioned.svg": {
+        "store": "blob",
+        "id": "1415cdf68b0b182416a36ed12ea83d5d",
+        "bytes": 1184,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-all-caught-up.svg": {
+        "store": "blob",
+        "id": "bc74474b7fb09639875ffb1a38859a31",
+        "bytes": 1218,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-conversation.svg": {
+        "store": "blob",
+        "id": "56276b7375acb4fd7771ee29559b8730",
+        "bytes": 1461,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-crew-circle.svg": {
+        "store": "blob",
+        "id": "2a7385c2933a6a209d396e0397902598",
+        "bytes": 2503,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-privacy-shield.svg": {
+        "store": "blob",
+        "id": "15e2f0b3c4d98a6674154e6688e451aa",
+        "bytes": 1240,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-private-report.svg": {
+        "store": "blob",
+        "id": "64755c24580742daa00c3798d199972f",
+        "bytes": 917,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-sealed-note.svg": {
+        "store": "blob",
+        "id": "37331f9e71b45c1ff4af9dd5b252e512",
+        "bytes": 1104,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-sent.svg": {
+        "store": "blob",
+        "id": "859418c39362b50ebd42467314f4fc1f",
+        "bytes": 1087,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-speak-up.svg": {
+        "store": "blob",
+        "id": "b3e68c1c0e4caa258c5aa065fcc53171",
+        "bytes": 1862,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-survey.svg": {
+        "store": "blob",
+        "id": "c1c9456650e6711220c482aad76394db",
+        "bytes": 1423,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-the-crew.svg": {
+        "store": "blob",
+        "id": "e366367fcbbc6c3a3088b9e7d374c0bd",
+        "bytes": 1896,
+        "type": "image/svg+xml"
+      },
+      "assets/Illustrations/spot-thinking.svg": {
+        "store": "blob",
+        "id": "138de096b8f1a8015a83ae3a4ddae40c",
+        "bytes": 1130,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/archive.svg": {
+        "store": "blob",
+        "id": "2ccb90cc641f8940f266e21953daaf5c",
+        "bytes": 336,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/attach.svg": {
+        "store": "blob",
+        "id": "c90f5118308f9c6a2de331a7c665e0d1",
+        "bytes": 332,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/back.svg": {
+        "store": "blob",
+        "id": "7e879a4aaf8c8a69fa971bf903d1aa94",
+        "bytes": 278,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/bell.svg": {
+        "store": "blob",
+        "id": "f99f640ac826a3e1eac362fb51f8338d",
+        "bytes": 314,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/calendar.svg": {
+        "store": "blob",
+        "id": "7c0a4694e5e7d0c5a3ae46ec869b1338",
+        "bytes": 392,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/chart.svg": {
+        "store": "blob",
+        "id": "c72414dead68b8a44967618adb521231",
+        "bytes": 326,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/check.svg": {
+        "store": "blob",
+        "id": "2153eeaa0fd25632fb27593d034a9c98",
+        "bytes": 261,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/chevron-down.svg": {
+        "store": "blob",
+        "id": "787e334eae9a425096be96ca29659b1e",
+        "bytes": 258,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/chevron-right.svg": {
+        "store": "blob",
+        "id": "ee60b280319b2cd107400324c55f72e8",
+        "bytes": 259,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/clock.svg": {
+        "store": "blob",
+        "id": "c8e57861b62885d9df0b3d5654991b8f",
+        "bytes": 308,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/close.svg": {
+        "store": "blob",
+        "id": "642c9152b022591a313f528a91dc945d",
+        "bytes": 277,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/copy.svg": {
+        "store": "blob",
+        "id": "01fab85df3d9dc52d8f76a174b7eee9e",
+        "bytes": 384,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/crew.svg": {
+        "store": "blob",
+        "id": "4b19428d2f1bde50da70d7e2a2ce1404",
+        "bytes": 405,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/dark.svg": {
+        "store": "blob",
+        "id": "4e2e29e7e04643b04f59f22af16b5288",
+        "bytes": 283,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/delete.svg": {
+        "store": "blob",
+        "id": "72d2ff422a1bba1580d25b9ef5f775a6",
+        "bytes": 339,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/edit.svg": {
+        "store": "blob",
+        "id": "49fcf272433f4609e8db8542a6dfbdc6",
+        "bytes": 289,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/export.svg": {
+        "store": "blob",
+        "id": "838b937fcac149670b2329b0624501d4",
+        "bytes": 315,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/external.svg": {
+        "store": "blob",
+        "id": "cef0a1329058a17991bd3cba30b1b30b",
+        "bytes": 353,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/filter.svg": {
+        "store": "blob",
+        "id": "9be420b14c09a894f2175da656d03274",
+        "bytes": 268,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/forward.svg": {
+        "store": "blob",
+        "id": "e799cfc0ae867a66039e19af6d0b1108",
+        "bytes": 280,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/help.svg": {
+        "store": "blob",
+        "id": "3bd891d50a4ec7bcf4ada98bd7d208a8",
+        "bytes": 371,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/home.svg": {
+        "store": "blob",
+        "id": "b79ddbeaf7134280f39c872d1f804899",
+        "bytes": 295,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/idea.svg": {
+        "store": "blob",
+        "id": "43fb7210f82d78f5412aa081d35b0f38",
+        "bytes": 368,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/inbox.svg": {
+        "store": "blob",
+        "id": "4e6f64d8b2bcaa4962ce9fd2f336babc",
+        "bytes": 331,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/info.svg": {
+        "store": "blob",
+        "id": "8cfb3b2b5e052293db149f10a5c33534",
+        "bytes": 328,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/light.svg": {
+        "store": "blob",
+        "id": "f3a52107ac943f5dcb88a8eedde63c72",
+        "bytes": 524,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/link.svg": {
+        "store": "blob",
+        "id": "c5b06071f1c1f0c9f49bdd5f3dd5d4f8",
+        "bytes": 354,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/lock.svg": {
+        "store": "blob",
+        "id": "b7805a13d2561f6d3b0f5f4758a88db3",
+        "bytes": 351,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/more.svg": {
+        "store": "blob",
+        "id": "4dca2696ebfa8d4801ab3bfc47b36135",
+        "bytes": 303,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/new.svg": {
+        "store": "blob",
+        "id": "20c5d1ff37b27aa9e638a16a5dde09fb",
+        "bytes": 361,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/pause.svg": {
+        "store": "blob",
+        "id": "4ab1c4d0f14b7ec6f51d1825fd969e01",
+        "bytes": 326,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/plus.svg": {
+        "store": "blob",
+        "id": "8ca9a377151d7fbe74db79eb99d3a940",
+        "bytes": 272,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/question.svg": {
+        "store": "blob",
+        "id": "aee5821d4635a508ace9612f3eb17fc6",
+        "bytes": 418,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/reply.svg": {
+        "store": "blob",
+        "id": "086f94de96602e37148c10d962188059",
+        "bytes": 293,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/report.svg": {
+        "store": "blob",
+        "id": "1e298ce4c6a0deedbe5b9f388fcfb53f",
+        "bytes": 284,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/search.svg": {
+        "store": "blob",
+        "id": "644822b29a844772ad50e6d8a4030bbf",
+        "bytes": 306,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/send.svg": {
+        "store": "blob",
+        "id": "83b193738e7213a72332a5fb2cd5e75c",
+        "bytes": 295,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/settings.svg": {
+        "store": "blob",
+        "id": "4fc08b3d76dd78024e2cf04ac91da070",
+        "bytes": 428,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/share.svg": {
+        "store": "blob",
+        "id": "5e8d215452d037f3fc35a4c0f22a555a",
+        "bytes": 324,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/sign-out.svg": {
+        "store": "blob",
+        "id": "a5722f3d0d4e03c9d6772c6d55121ea0",
+        "bytes": 339,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/sort.svg": {
+        "store": "blob",
+        "id": "5e10e6e96e8e62c51b1c30bf274597c3",
+        "bytes": 351,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/survey.svg": {
+        "store": "blob",
+        "id": "cc6fade18507de5fa650572c02d4292e",
+        "bytes": 412,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/theme.svg": {
+        "store": "blob",
+        "id": "16f1e8f666cc9e26634465adf39c3292",
+        "bytes": 311,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/thumbs-up.svg": {
+        "store": "blob",
+        "id": "7d6cccdcc0006f6fabcb502615d5dde4",
+        "bytes": 355,
+        "type": "image/svg+xml"
+      },
+      "assets/Interface icons/warning.svg": {
+        "store": "blob",
+        "id": "6a07c492055effbfe58076c2bfb36780",
+        "bytes": 315,
+        "type": "image/svg+xml"
+      },
+      "assets/Logo/logo-wordmark-on-ink.svg": {
+        "store": "blob",
+        "id": "5c303415faf58427df10608289b4e8bf",
+        "bytes": 10893,
+        "type": "image/svg+xml"
+      },
+      "assets/Logo/logo-wordmark.svg": {
+        "store": "blob",
+        "id": "1a287f31ca921fec0bdd12f426a666f4",
+        "bytes": 10896,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/bo-boat-hello.svg": {
+        "store": "blob",
+        "id": "a70237b3c164bb7570f95f006635ca28",
+        "bytes": 1703,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/bo-boat-listening.svg": {
+        "store": "blob",
+        "id": "b7c2e78ce0e834d897c78d9445453ca9",
+        "bytes": 1620,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/bo-boat-thinking.svg": {
+        "store": "blob",
+        "id": "5f6ec8525e085d693d0b31808c903419",
+        "bytes": 1760,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/bo-boat-thumbs-up.svg": {
+        "store": "blob",
+        "id": "88c3306aeff398d609f9e7a7201aed10",
+        "bytes": 1768,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/lumi-covering-eyes.svg": {
+        "store": "blob",
+        "id": "cc965344c5e62c7e45aacdaf58ea8c86",
+        "bytes": 2100,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/lumi-happy.svg": {
+        "store": "blob",
+        "id": "ba5fc54003518f37b56a4006c2e000b4",
+        "bytes": 2560,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/lumi-idle.svg": {
+        "store": "blob",
+        "id": "e50b6895fb8c9b794a6d1c826eeef31d",
+        "bytes": 2367,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/mio-note-hello.svg": {
+        "store": "blob",
+        "id": "159f871506ec4ec81f48e8e7d5e6888c",
+        "bytes": 1791,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/mio-note-listening.svg": {
+        "store": "blob",
+        "id": "747efb361fcf6e9e985c9f485867a825",
+        "bytes": 1709,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/mio-note-thinking.svg": {
+        "store": "blob",
+        "id": "ab18413936210308af2349c1514fc3df",
+        "bytes": 1848,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/mio-note-thumbs-up.svg": {
+        "store": "blob",
+        "id": "e0fc015ac7094ba3638e8abc2de51141",
+        "bytes": 1882,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-covering-eyes.svg": {
+        "store": "blob",
+        "id": "861b8e23b09608e4fd182ef4edf84868",
+        "bytes": 2113,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-happy.svg": {
+        "store": "blob",
+        "id": "b49c63d28955eb88ddc996d60d1b26a2",
+        "bytes": 2515,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-idle.svg": {
+        "store": "blob",
+        "id": "9e51677a5a53def97a02597b39a3e454",
+        "bytes": 2165,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-plush-calm.svg": {
+        "store": "blob",
+        "id": "e8c8caf5736625732703eeff827ef287",
+        "bytes": 4718,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-plush-eyes-closed.svg": {
+        "store": "blob",
+        "id": "30f4c65714a3f46bf7e16ae963bbd047",
+        "bytes": 4047,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-plush-hello.svg": {
+        "store": "blob",
+        "id": "ab64e5dcafca6ff15058edefb5e6b0a5",
+        "bytes": 4855,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-plush-thinking.svg": {
+        "store": "blob",
+        "id": "042e35359e01396f1357a7a5b3b99c96",
+        "bytes": 4969,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/otto-plush-thumbs-up.svg": {
+        "store": "blob",
+        "id": "5bb1338460682883486a8114934b131c",
+        "bytes": 4965,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-covering-eyes.svg": {
+        "store": "blob",
+        "id": "2415c4c1d15b8b41ac22cc3345f01070",
+        "bytes": 1659,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-happy.svg": {
+        "store": "blob",
+        "id": "d452aaf8a412eb2e0438588e313130e2",
+        "bytes": 1846,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-idle.svg": {
+        "store": "blob",
+        "id": "dde431a137ed131ec61fb53643216f6e",
+        "bytes": 1762,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-plush-calm.svg": {
+        "store": "blob",
+        "id": "f64614319fc214f2308dafd80d229463",
+        "bytes": 3853,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-plush-eyes-closed.svg": {
+        "store": "blob",
+        "id": "30d9df8e63264b6535915178d011cc95",
+        "bytes": 3174,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-plush-hello.svg": {
+        "store": "blob",
+        "id": "c1440680f68a4aebcbc6b5a886c60fff",
+        "bytes": 3987,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-plush-thinking.svg": {
+        "store": "blob",
+        "id": "f73b0d37f41f69124ea5c8fa9f878a70",
+        "bytes": 4102,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tala-plush-thumbs-up.svg": {
+        "store": "blob",
+        "id": "fa2ea49394449b0c1cc58f006f64cca7",
+        "bytes": 4097,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tuki-turtle-hello.svg": {
+        "store": "blob",
+        "id": "e2b38f7eadc87de21c4e984a68fde8aa",
+        "bytes": 1959,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tuki-turtle-listening.svg": {
+        "store": "blob",
+        "id": "297c784316bba99d1e51180f35695d65",
+        "bytes": 1878,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tuki-turtle-thinking.svg": {
+        "store": "blob",
+        "id": "222f2d1d74f3c20be3d84591eabcd979",
+        "bytes": 2098,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/tuki-turtle-thumbs-up.svg": {
+        "store": "blob",
+        "id": "f9098df008e42cf7a2e069cbca99b407",
+        "bytes": 2105,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/ulla-lamb-calm.svg": {
+        "store": "blob",
+        "id": "d3fdd6e57a0c507e239fcf0e41c754aa",
+        "bytes": 4400,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/ulla-lamb-eyes-closed.svg": {
+        "store": "blob",
+        "id": "2e1e8ebdcf0af36e197f3be14d1e77c6",
+        "bytes": 3725,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/ulla-lamb-hello.svg": {
+        "store": "blob",
+        "id": "92dd0597f6876053fcb1ab7a27ba73d1",
+        "bytes": 4537,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/ulla-lamb-thinking.svg": {
+        "store": "blob",
+        "id": "a066db992da696b80f2fcd7828351af2",
+        "bytes": 4651,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot alternatives/ulla-lamb-thumbs-up.svg": {
+        "store": "blob",
+        "id": "8f6c5567f59d915e86e57e66efda8a59",
+        "bytes": 4649,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot/tilde-calm.svg": {
+        "store": "blob",
+        "id": "83f305430692965abbf497fc5f953bcf",
+        "bytes": 4914,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot/tilde-eyes-closed.svg": {
+        "store": "blob",
+        "id": "175e57150dc9ac6948ac3eedf7f23495",
+        "bytes": 4425,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot/tilde-hello.svg": {
+        "store": "blob",
+        "id": "2b10daa3f4527f0f13643f83ead83cad",
+        "bytes": 5029,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot/tilde-thinking.svg": {
+        "store": "blob",
+        "id": "fa18a5e5ec0cd37399ea8aa8d23a5603",
+        "bytes": 5203,
+        "type": "image/svg+xml"
+      },
+      "assets/Mascot/tilde-thumbs-up.svg": {
+        "store": "blob",
+        "id": "6ece9d8c3af23bfebb2670bec0036a32",
+        "bytes": 5229,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-cases.svg": {
+        "store": "blob",
+        "id": "fa3601f78eaf55be150edd5e286e49f6",
+        "bytes": 505,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-feedback.svg": {
+        "store": "blob",
+        "id": "9b48dd7ab3e12a726445e66190e726a8",
+        "bytes": 880,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-help.svg": {
+        "store": "blob",
+        "id": "7fe3e3b595d453e955543f1b2f891e04",
+        "bytes": 445,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-home.svg": {
+        "store": "blob",
+        "id": "220d78d1cdd452e9595cb9a5c964f402",
+        "bytes": 490,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-monthly-report.svg": {
+        "store": "blob",
+        "id": "7853827ca76b5688945527810d876fba",
+        "bytes": 591,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-my-inbox.svg": {
+        "store": "blob",
+        "id": "90e1d35126e2d6ec535036a3b208c3bc",
+        "bytes": 578,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-report-a-concern.svg": {
+        "store": "blob",
+        "id": "d1b1e89b0d7b9fbea2f3213036a3d377",
+        "bytes": 597,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-settings.svg": {
+        "store": "blob",
+        "id": "ef33f674474993959096889635af8e1c",
+        "bytes": 531,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-share-feedback.svg": {
+        "store": "blob",
+        "id": "524e0558734cff5678436ddd9b7c78fe",
+        "bytes": 638,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-sign-out.svg": {
+        "store": "blob",
+        "id": "e81dba61a6457f1c8ae1115e81e2fb7a",
+        "bytes": 479,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-surveys.svg": {
+        "store": "blob",
+        "id": "a4d288c32a4032a836b1be5a5351e6f7",
+        "bytes": 697,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-themes.svg": {
+        "store": "blob",
+        "id": "29c3ae7a114ac46f92f6f2bb3b0ed589",
+        "bytes": 737,
+        "type": "image/svg+xml"
+      },
+      "assets/Navigation icons/nav-updates.svg": {
+        "store": "blob",
+        "id": "ade21ce46263fd17338c99667ebe6774",
+        "bytes": 436,
+        "type": "image/svg+xml"
+      },
+      "assets/Status markers/status-actioned.svg": {
+        "store": "blob",
+        "id": "aa18ad2bd96c3fe1d369e7fc4c6b7dbd",
+        "bytes": 224,
+        "type": "image/svg+xml"
+      },
+      "assets/Status markers/status-answered.svg": {
+        "store": "blob",
+        "id": "f6de8c1ad70e4d6c03bf4644c83c857a",
+        "bytes": 219,
+        "type": "image/svg+xml"
+      },
+      "assets/Status markers/status-closed.svg": {
+        "store": "blob",
+        "id": "3c2abdba88671208df42301a19e11a98",
+        "bytes": 172,
+        "type": "image/svg+xml"
+      },
+      "assets/Status markers/status-in-progress.svg": {
+        "store": "blob",
+        "id": "50dd93f876f9bf1a76725e01df2fef94",
+        "bytes": 234,
+        "type": "image/svg+xml"
+      },
+      "assets/Status markers/status-new.svg": {
+        "store": "blob",
+        "id": "1acc630bd805d6a8df549de825618313",
+        "bytes": 141,
+        "type": "image/svg+xml"
+      },
+      "assets/Status markers/status-on-hold.svg": {
+        "store": "blob",
+        "id": "6cf7bc3defa2e41155759610656a1087",
+        "bytes": 182,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 207983
+  }
+}

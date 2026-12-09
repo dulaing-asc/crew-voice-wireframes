@@ -1,0 +1,247 @@
+/* Crew Voice — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #fffaf2; /* Lingo base. Page background in light mode. Prefer the semantic token bg. */
+  --butter: #ffedbe; /* Lingo base. Welcome cards, highlights. Prefer highlight. */
+  --butter-deep: #ffdc8f; /* Lingo base. Decorative fills; text accent on dark surfaces. */
+  --butter-pale: #fff4d9; /* Lingo base. Selected states, soft panels. Prefer highlight-soft. */
+  --tangerine: #ff8a43; /* Lingo base. Primary buttons, playful accents. Ink text only on it. */
+  --tangerine-deep: #d4541a; /* Lingo base. Pressable bottom edge of tangerine buttons. Never text. */
+  --ink: #12343b; /* Brand ink. Dark text in light mode; pale ink (#d9e6e8, same hue) in dark mode. Prefer the semantic token text. Mascot features use mascot-ink. */
+  --ink-soft: #496167; /* Lingo base. Secondary text. Light: #496167 on light grounds. Dark: lightened to #a9bdc0 (same hue) so it passes 4.5:1 on bg, surface, surface-raised and surface-sunken. */
+  --lagoon: #0e7c7b; /* Lingo base. Trust, privacy, progress. White text on it. */
+  --lagoon-deep: #0a5f5e; /* Lingo base. Pressable edge of lagoon buttons; text on foam. */
+  --foam: #dcefe8; /* Lingo base. Calm panels, success. */
+  --rose-pale: #ffe7e6; /* Lingo base. Gentle error panels. */
+  --berry: #a3243b; /* Lingo base. Error text on rose-pale or paper. */
+  --bg: #fffaf2; /* Page background. Light: paper. Dark: deep ink. */
+  --surface: #ffffff; /* Cards, list rows, inputs, unselected chips. */
+  --surface-raised: #ffffff; /* Popovers, menus, drawers: anything that floats above surface. */
+  --surface-sunken: #f6efe3; /* Wells, table headers, the track behind progress bars. */
+  --text: #12343b; /* Body text and headings on bg, surface and highlight. */
+  --text-muted: #496167; /* Secondary text, metadata, helper lines. Passes 4.5:1 on bg, surface and surface-raised. */
+  --border: rgba(18,52,59,.16); /* Hairlines between rows and around cards. Decorative only: never the only edge of a control. */
+  --border-strong: rgba(18,52,59,.56); /* Control outlines (quiet buttons, inputs) and the bottom edge of quiet controls. 3:1 on surface. */
+  --primary: #ff8a43; /* Primary pill buttons and the one playful action on a screen. Text on it: on-primary. */
+  --primary-hover: #ff9c5e; /* Primary button hover. */
+  --primary-edge: #d4541a; /* The pressable bottom edge under primary buttons. */
+  --on-primary: #12343b; /* Text and icons on primary. Ink in both themes (5.5:1). */
+  --primary-text: #b4430c; /* Tangerine as text: links, inline accents. Not for body copy. */
+  --trust: #0e7c7b; /* Calm-mode buttons and trust moments: privacy notes, report a concern, progress fills. */
+  --trust-hover: #0b6e6d; /* Trust button hover (darker, so white text keeps contrast). */
+  --trust-edge: #0a5f5e; /* The pressable bottom edge under trust buttons. */
+  --on-trust: #ffffff; /* Text and icons on trust (5:1). */
+  --trust-text: #0a6b6a; /* Lagoon as text: privacy lines, collective-progress numbers. Passes on bg, surface and trust-soft. */
+  --trust-soft: #dcefe8; /* Calm panels, privacy notes, success backgrounds. */
+  --highlight: #ffedbe; /* Welcome and mascot cards on Home; the playful surface. */
+  --highlight-soft: #fff4d9; /* Selected rows and options, soft panels. */
+  --accent-butter: #ffdc8f; /* Decorative butter fill in light; butter accent text in dark. */
+  --danger-soft: #ffe7e6; /* Gentle error panels and invalid field backgrounds. */
+  --danger-text: #a3243b; /* Error text and icons. Always with words, never colour alone. */
+  --focus: #12343b; /* Focus ring: 3px outline, 3px offset. */
+  --selected-bg: #12343b; /* Selected chip and segmented control fill. */
+  --selected-text: #fffaf2; /* Text on selected-bg. */
+  --selected-edge: #0a2126; /* Pressable edge under selected chips: a deeper shade of selected-bg so the edge blends into the chip. */
+  --inverse-bg: #12343b; /* Toasts and tooltips: the opposite of the page. */
+  --inverse-text: #fffaf2; /* Text on inverse-bg. */
+  --inverse-accent: #5fc4b8; /* Icon accent inside a toast (success tick). */
+  --overlay: rgba(18,52,59,.5); /* Dialog and drawer backdrop. */
+  --bubble-bg: #ffffff; /* Mascot speech bubble, playful and friendly levels. */
+  --bubble-text: #12343b; /* Text in a speech bubble (voice font). */
+  --bubble-calm-bg: #dcefe8; /* Mascot speech bubble at the calm level. */
+  --bubble-calm-text: #12343b; /* Text in a calm speech bubble. */
+  --mascot-slot: #ff8a43; /* Fallback fill behind the mascot slot if the Tilde artwork can't load. */
+  --mascot-slot-calm: #0e7c7b; /* Fallback fill for the calm mascot slot if the artwork can't load. */
+  --mascot-ink: #12343b; /* Mascot pupils and mouth, in both themes. Sits on the mascot's paper eyes and coloured body, never on page grounds. */
+  --status-new-bg: #ffedbe; /* Status pill: New. */
+  --status-new-text: #12343b; /* Status pill text: New. */
+  --status-new-dot: #d4541a; /* Status pill marker: New (filled dot). */
+  --status-progress-bg: #dcefe8; /* Status pill: In progress. */
+  --status-progress-text: #0a5f5e; /* Status pill text and marker: In progress. */
+  --status-hold-bg: #efe7da; /* Status pill: On hold. */
+  --status-hold-text: #496167; /* Status pill text and marker: On hold. */
+  --status-actioned-bg: #0e7c7b; /* Status pill: Actioned (solid, the strongest pill). */
+  --status-actioned-text: #ffffff; /* Status pill text and marker: Actioned. */
+  --status-answered-bg: #ffe1cc; /* Status pill: Answered. */
+  --status-answered-text: #9a3a0a; /* Status pill text and marker: Answered. */
+  --status-closed-border: var(--border-strong); /* Status pill outline: Closed (no fill, the quietest pill). */
+  --status-closed-text: var(--text-muted); /* Status pill text and marker: Closed. */
+  --shadow-none: none; /* HR tables, list rows, anything dense. */
+  --shadow-sm: 0 1px 2px rgba(18,52,59,.05), 0 6px 16px -8px rgba(18,52,59,.14); /* Cards, chips, speech bubbles. */
+  --shadow-lg: 0 2px 4px rgba(18,52,59,.04), 0 28px 56px -24px rgba(18,52,59,.3); /* Toasts, dialogs, drawers, popovers. */
+}
+[data-theme="dark"] {
+  --ink: #d9e6e8;
+  --ink-soft: #a9bdc0;
+  --bg: #0c2328;
+  --surface: #12343b;
+  --surface-raised: #1a434b;
+  --surface-sunken: #08191d;
+  --text: #fff4e3;
+  --text-muted: #a9bdc0;
+  --border: rgba(255,244,227,.16);
+  --border-strong: rgba(255,244,227,.5);
+  --primary: #ff8a43;
+  --primary-hover: #ff9c5e;
+  --primary-edge: #b4430c;
+  --on-primary: #12343b;
+  --primary-text: #ffa36b;
+  --trust: #0e7c7b;
+  --trust-hover: #0b6e6d;
+  --trust-edge: #06403f;
+  --on-trust: #ffffff;
+  --trust-text: #5fc4b8;
+  --trust-soft: #12403f;
+  --highlight: #3d3521;
+  --highlight-soft: #2e3328;
+  --accent-butter: #ffdc8f;
+  --danger-soft: #3e1f26;
+  --danger-text: #ff9db0;
+  --focus: #ffdc8f;
+  --selected-bg: #ffdc8f;
+  --selected-text: #12343b;
+  --selected-edge: #d9a54a;
+  --inverse-bg: #fff4e3;
+  --inverse-text: #12343b;
+  --inverse-accent: #0a6b6a;
+  --overlay: rgba(4,14,17,.72);
+  --bubble-bg: #1f4a53;
+  --bubble-text: #fff4e3;
+  --bubble-calm-bg: #12403f;
+  --bubble-calm-text: #e6f5f0;
+  --mascot-slot: #ff8a43;
+  --mascot-slot-calm: #5fc4b8;
+  --status-new-bg: #4a3d1c;
+  --status-new-text: #ffdc8f;
+  --status-new-dot: #ff8a43;
+  --status-progress-bg: #12403f;
+  --status-progress-text: #7fd4c8;
+  --status-hold-bg: #26363a;
+  --status-hold-text: #b5c6c9;
+  --status-actioned-bg: #0e7c7b;
+  --status-actioned-text: #ffffff;
+  --status-answered-bg: #4a2a18;
+  --status-answered-text: #ffb485;
+  --status-closed-border: var(--border-strong);
+  --status-closed-text: var(--text-muted);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.3), 0 6px 16px -8px rgba(0,0,0,.5);
+  --shadow-lg: 0 2px 4px rgba(0,0,0,.3), 0 28px 56px -24px rgba(0,0,0,.65);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap in pills; tight UI. */
+  --space-2: 8px; /* Gap between chips; icon-to-label in buttons. */
+  --space-3: 12px; /* Dense row padding in HR tables; gap in button groups. */
+  --space-4: 16px; /* Card padding (dense), field gaps. */
+  --space-5: 20px; /* Button horizontal padding (sm). */
+  --space-6: 24px; /* Card padding (default); button horizontal padding (md). */
+  --space-8: 32px; /* Gap between cards and sections inside a page. */
+  --space-10: 40px; /* Empty-state padding. */
+  --space-12: 48px; /* Page top padding; between major sections. */
+  --space-16: 64px; /* Playful screens (Home hero, thanks) only. */
+  --radius-sm: 10px; /* Inputs in dense forms, table filter popovers, small tags. */
+  --radius-md: 16px; /* Cards in lists, options, inputs, toasts with two lines. */
+  --radius-lg: 28px; /* Feature cards, mascot cards, drawers, dialogs. */
+  --radius-xl: 40px; /* Home hero card and large playful panels. */
+  --radius-pill: 999px; /* Buttons, chips, status pills, one-line toasts. */
+  --stroke-hair: 1px; /* Row dividers, card borders in dense screens. */
+  --stroke-control: 1.5px; /* Outlines of quiet buttons, chips, inputs. */
+  --edge-press: 4px; /* Pressable bottom edge of md pill buttons. Shrinks to 2px while pressed. */
+  --edge-press-sm: 3px; /* Pressable edge of sm buttons and chips. Shrinks to 1px while pressed. */
+  --font-ui: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-voice: "Shantell Sans", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --text-display: 700 40px/44px var(--font-ui); /* Home greeting and thanks screens only. Set font-stretch 86%. */
+  --text-h1: 680 30px/36px var(--font-ui); /* Page title. font-stretch 86%. */
+  --text-h2: 680 24px/30px var(--font-ui); /* Section title. font-stretch 88%. */
+  --text-h3: 650 19px/26px var(--font-ui); /* Card and drawer titles. font-stretch 90%. */
+  --text-body-lg: 400 17px/26px var(--font-ui); /* Intros on survey and report screens. */
+  --text-body: 400 15px/22px var(--font-ui); /* Default UI text in lists, forms and cards. */
+  --text-body-sm: 400 14px/20px var(--font-ui); /* Dense HR tables, metadata, helper text. */
+  --text-label: 620 14px/18px var(--font-ui); /* Buttons (sm), chips, field labels. */
+  --text-button: 650 16px/20px var(--font-ui); /* Pill buttons (md). */
+  --text-caption: 600 12px/16px var(--font-ui); /* Status pills, tags, counters. Never below 12px. */
+  --text-voice-lg: 600 20px/26px var(--font-voice); /* Large speech bubble on Home and thanks screens. */
+  --text-voice: 500 16px/22px var(--font-voice); /* Speech bubbles in cards and empty states. Mascot only. */
+}
+.display {
+  font-family: var(--font-ui);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+}
+.h1 {
+  font-family: var(--font-ui);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+}
+.h2 {
+  font-family: var(--font-ui);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 680;
+  letter-spacing: -0.015em;
+}
+.h3 {
+  font-family: var(--font-ui);
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.body-lg {
+  font-family: var(--font-ui);
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 620;
+  letter-spacing: 0;
+}
+.button {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.voice-lg {
+  font-family: var(--font-voice);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.voice {
+  font-family: var(--font-voice);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
