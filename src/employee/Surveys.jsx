@@ -1,6 +1,7 @@
 import React from 'react';
 import { css, sx } from '../lib/css.js';
 import Ico, { Lock } from '../lib/Ico.jsx';
+import { RoleToggleContext } from '../lib/roleToggle.js';
 
 // IT2-E-Surveys: open surveys list, the full-screen answering flow and the thanks page.
 const SURVEYS = [
@@ -11,11 +12,12 @@ const SURVEYS = [
 ];
 const NOTES = {
   list: '① Only open surveys: one card per survey, with Start. No history of answered surveys (not in the requirements, and it adds nothing). ② No closing dates or survey types on the cards.',
-  q: '① Answering is full screen: no side menu, one question at a time, Exit top left. ② Next stays grey until you answer; the written answer is optional. ③ On the written question the mascot closes its eyes while you type.',
+  q: '① Answering is full screen: no side menu, one question at a time, Exit top left. ② Next stays grey until you answer; the written answer is optional.',
   thanks: '① Back to Surveys returns to the list. The survey leaves the list once answered.'
 };
 
 export default class Surveys extends React.Component {
+  static contextType = RoleToggleContext;
   constructor(props) {
     super(props);
     const st = props.start || 'list', sid = props.survey || 'party';
@@ -28,7 +30,11 @@ export default class Surveys extends React.Component {
     else if (st === 'thanks') { view = 'thanks'; done = [[SURVEYS.filter((x) => x.id === sid)[0].title, 'Dec 2026']]; }
     this.state = { view, N, sid, qi, ans, done, toast: '' };
   }
-  componentWillUnmount() { clearTimeout(this._t); }
+  // Hide the HR / Employee toggle while a survey is being answered.
+  syncToggle() { const hide = this.state.view === 'q'; if (hide !== this._hidden) { this._hidden = hide; this.context(hide); } }
+  componentDidMount() { this.syncToggle(); }
+  componentDidUpdate() { this.syncToggle(); }
+  componentWillUnmount() { clearTimeout(this._t); if (this._hidden) this.context(false); }
   render() {
     const s = this.state;
     const openNow = SURVEYS.slice(0, s.N).filter((x) => !s.done.some((d) => d[0] === x.title));
@@ -46,13 +52,12 @@ export default class Surveys extends React.Component {
     const box = (on) => 'background: ' + (on ? '#18181B' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#18181B') + '; border: 2px solid ' + (on ? '#18181B' : '#D4D4D8') + '; cursor: pointer; box-sizing: border-box; ';
     const qBar = 'display: block; height: 100%; border-radius: 999px; background: #18181B; width: ' + Math.round((i + 1) * 100 / sv.qs.length) + '%';
     const qNums = [];
-    for (let k = 1; k <= sv.scale; k++) qNums.push({ label: String(k), aria: k + ' out of ' + sv.scale, checked: a === k ? 'true' : 'false', pick: () => setAns(k), style: box(a === k) + 'width: 44px; height: 44px; border-radius: 999px; font-size: 15px; font-weight: 700; padding: 0' });
+    for (let k = 1; k <= sv.scale; k++) qNums.push({ label: String(k), aria: k + ' out of ' + sv.scale, checked: a === k ? 'true' : 'false', pick: () => setAns(k), style: box(a === k) + 'width: 56px; height: 56px; border-radius: 999px; font-size: 18px; font-weight: 700; padding: 0' });
     const qOpts = (q.opts || []).map((o) => { const on = a === o; return { label: o, checked: on ? 'true' : 'false', pick: () => setAns(o),
       style: 'display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 16px; border-radius: 12px; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; background: #FFFFFF; color: #18181B; border: 2px solid ' + (on ? '#18181B' : '#D4D4D8'),
       dot: 'width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 999px; border: 2px solid #18181B; background: ' + (on ? '#18181B' : '#FFFFFF') + '; box-shadow: inset 0 0 0 3px #FFFFFF' }; });
     const qYN = ['Yes', 'No'].map((o) => { const on = a === o; return { label: o, checked: on ? 'true' : 'false', pick: () => setAns(o), style: box(on) + 'min-width: 110px; min-height: 48px; padding: 0 24px; border-radius: 12px; font-size: 16px; font-weight: 700' }; });
     const qTextVal = typeof a === 'string' && q.type === 'text' ? a : '';
-    const mascot = qTextVal ? 'Eyes closed' : 'Mascot';
     const last = i === sv.qs.length - 1, answered = q.type === 'text' || (a !== undefined && a !== null && a !== '');
     const nextLabel = last ? 'Send answers' : 'Next';
     const nextStyle = 'min-height: 44px; padding: 0 26px; border-radius: 999px; border: 0; font-weight: 700; ' + (answered ? 'background: #18181B; color: #FFFFFF; cursor: pointer' : 'background: #E4E4E7; color: #71717A; cursor: not-allowed');
@@ -102,7 +107,7 @@ export default class Surveys extends React.Component {
             {s.view === 'q' && (
               <div style={css('flex: 1 1 auto; display: flex; flex-direction: column; min-height: 100%; background: #FFFFFF')}>
                 <header style={css('display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 14px 28px; border-bottom: 1px solid #E4E4E7')}>
-                  <button type="button" className="sec" onClick={toList} aria-label="Exit survey" {...sx('justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px 0 12px; border-radius: 999px; border: 2px solid #D4D4D8; background: #FFFFFF; color: #18181B; font-size: 14px; font-weight: 700; cursor: pointer')}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>Exit</button>
+                  <button type="button" className="sec" onClick={toList} aria-label="Exit survey" title="Exit" {...sx('justify-self: start; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 999px; border: 2px solid #D4D4D8; background: #FFFFFF; color: #18181B; cursor: pointer')}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
                   <span style={css('display: flex; flex-direction: column; align-items: center; gap: 8px')}><b style={css('font-size: 16px; text-align: center')}>{sv.title}</b><span aria-hidden="true" style={css('display: block; width: 220px; max-width: 40vw; height: 6px; border-radius: 999px; background: #E4E4E7; overflow: hidden')}><span style={css(qBar)}></span></span></span>
                   <span style={css('justify-self: end; font-size: 14px; font-weight: 600; color: #52525B; font-variant-numeric: tabular-nums')}>{(i + 1) + ' of ' + sv.qs.length}</span>
                 </header>
@@ -111,7 +116,7 @@ export default class Surveys extends React.Component {
                     <h1 id="qtitle" style={css('margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -0.01em; text-align: center')}>{q.t}</h1>
                     {q.type === 'rating' && (
                       <div style={css('display: flex; flex-direction: column; align-items: center')}><div style={css('display: inline-flex; flex-direction: column; gap: 8px; max-width: 100%')}>
-                        <div role="radiogroup" aria-labelledby="qtitle" style={css('display: flex; gap: 8px; flex-wrap: wrap; justify-content: center')}>{qNums.map((o) => <button key={o.label} type="button" role="radio" className="opt" aria-checked={o.checked} aria-label={o.aria} onClick={o.pick} {...sx(o.style)}>{o.label}</button>)}</div>
+                        <div role="radiogroup" aria-labelledby="qtitle" style={css('display: flex; gap: 10px; flex-wrap: wrap; justify-content: center')}>{qNums.map((o) => <button key={o.label} type="button" role="radio" className="opt" aria-checked={o.checked} aria-label={o.aria} onClick={o.pick} {...sx(o.style)}>{o.label}</button>)}</div>
                         <div style={css('display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: #52525B')}><span>{sv.low}</span><span>{sv.high}</span></div>
                       </div></div>
                     )}
@@ -122,7 +127,6 @@ export default class Surveys extends React.Component {
 
                     {q.type === 'text' && (
                       <div style={css('display: flex; flex-direction: column; gap: 12px')}>
-                        <div style={css('display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 16px 20px; border-radius: 16px; background: #F4F4F5')}><div aria-hidden="true" style={css('width: 64px; height: 64px; flex: none; padding: 4px; font-size: 11px; background: #FFFFFF; border-radius: 999px; border: 2px dashed #A1A1AA; background: #F4F4F5; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 600; color: #52525B; line-height: 1.3; box-sizing: border-box')}>{mascot}</div><span style={css('font-size: 14px; line-height: 1.5; color: #3F3F46')}>Keep names and details general if you’d rather not be recognised.</span></div>
                         <textarea aria-labelledby="qtitle" rows={5} placeholder="Type your answer (optional)" value={qTextVal} onChange={(e) => setAns(e.target.value)} style={css('width: 100%; box-sizing: border-box; border: 1.5px solid #A1A1AA; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.5; resize: vertical')}></textarea>
                       </div>
                     )}
